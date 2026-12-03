@@ -814,3 +814,6 @@ html.js [data-reveal]{opacity:1;transform:none}
   .partner-more{background:#0B0B0C;padding:14px 20px 18px}
   .partner-more p span{color:rgba(255,255,255,.7)!important}
 }
+
+/* section separation by surface color only, no rules */
+.section.off,.section.dark{border-top:0}
