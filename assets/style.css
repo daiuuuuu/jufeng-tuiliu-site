@@ -798,3 +798,19 @@ html.js [data-reveal]{opacity:1;transform:none}
 }
 
 .partner-more p span{color:#4E555C!important;font-weight:500}
+
+/* monochrome partner strip */
+.partners-section{background:#0B0B0C;color:#fff}
+.partner-logos{background:#0B0B0C;border:0}
+.partner-logo--image{min-height:170px;padding:26px 30px;background:#0B0B0C;border:0}
+.partner-logo--image:hover{background:#0B0B0C}
+.partner-logo--image img{max-width:38%!important;max-height:62px!important;filter:none}
+.partner-more{background:#0B0B0C;padding:16px 26px 20px;border:0}
+.partner-more p{color:rgba(255,255,255,.52);font-size:13px}
+.partner-more p span{color:rgba(255,255,255,.68)!important;font-weight:400}
+@media (max-width:760px){
+  .partner-logo--image{min-height:120px;padding:18px}
+  .partner-logo--image img{max-height:44px!important;max-width:48%!important}
+  .partner-more{background:#0B0B0C;padding:14px 20px 18px}
+  .partner-more p span{color:rgba(255,255,255,.7)!important}
+}
