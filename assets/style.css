@@ -776,3 +776,25 @@ html.js [data-reveal]{opacity:1;transform:none}
 .partner-more p{font-size:13px}
 .partner-more p span{color:var(--blue);font-weight:700;white-space:nowrap}
 @media (max-width:1500px){.partner-more p{white-space:normal}}
+
+/* full-bleed partner strip: white logos / gray names, no rules */
+.partners-section{padding:0;background:#fff}
+.partner-logos{grid-template-columns:repeat(4,1fr);border:0!important;background:#fff}
+.partner-logo--image{min-height:210px;padding:36px 30px;border:0!important;background:#fff}
+.partner-logo--image:hover{background:#fff}
+.partner-logo--image img{max-width:76%!important;max-height:106px!important}
+.partner-more{display:block;padding:22px 26px;background:#F2F2F2;border:0!important}
+.partner-more p{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;white-space:nowrap;font-size:13px;line-height:1.5;color:#555B60}
+.partner-more p span{display:inline-block}
+@media (max-width:1200px){
+  .partner-more p{justify-content:flex-start;flex-wrap:wrap;gap:12px 24px;white-space:normal}
+}
+@media (max-width:760px){
+  .partner-logos{grid-template-columns:repeat(2,1fr)}
+  .partner-logo--image{min-height:150px;padding:24px 18px}
+  .partner-logo--image img{max-height:64px!important}
+  .partner-more{padding:18px 20px}
+  .partner-more p{font-size:12px;gap:10px 18px}
+}
+
+.partner-more p span{color:#4E555C!important;font-weight:500}
