@@ -1,5 +1,9 @@
 # 官网五导航初版
 
+线上预览：https://daiuuuuu.github.io/jufeng-tuiliu-site/
+
+仓库：https://github.com/daiuuuuu/jufeng-tuiliu-site
+
 按 MarkAge360 的页面层级做的静态初版，服务页就是首页。中文主层级，英文用 Instrument Serif 做第二层；数字、标签用 Mono / Condensed。
 
 ## 页面
