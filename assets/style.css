@@ -755,3 +755,20 @@ html.js [data-reveal]{opacity:1;transform:none}
 
 /* keep official logo tiles clean on hover */
 .partner-logo--image:hover{background:#fff}
+
+/* partner logos: one horizontal row, fill width */
+.partner-logos{grid-template-columns:repeat(4,1fr)}
+.partner-logo--image{min-height:210px;border-bottom:0}
+.partner-logo--image:nth-child(n+3){border-bottom:0}
+.partner-logo--image img{max-width:82%!important;max-height:104px!important}
+.partner-more p{white-space:nowrap}
+@media (max-width:900px){
+  .partner-logos{grid-template-columns:repeat(2,1fr)}
+  .partner-logo--image:nth-child(n+3){border-top:1px solid var(--line)}
+  .partner-logo--image:nth-child(2n){border-right:0}
+  .partner-more p{white-space:normal}
+}
+
+.partner-logo--image:nth-child(2){border-right:1px solid var(--line)}
+.partner-logo--image:nth-child(4){border-right:0}
+@media (max-width:900px){.partner-logo--image:nth-child(2){border-right:0}}
