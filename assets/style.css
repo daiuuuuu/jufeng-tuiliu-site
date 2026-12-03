@@ -772,3 +772,7 @@ html.js [data-reveal]{opacity:1;transform:none}
 .partner-logo--image:nth-child(2){border-right:1px solid var(--line)}
 .partner-logo--image:nth-child(4){border-right:0}
 @media (max-width:900px){.partner-logo--image:nth-child(2){border-right:0}}
+
+.partner-more p{font-size:13px}
+.partner-more p span{color:var(--blue);font-weight:700;white-space:nowrap}
+@media (max-width:1500px){.partner-more p{white-space:normal}}
