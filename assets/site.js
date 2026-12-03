@@ -80,6 +80,13 @@
     });
   }
 
+  document.querySelectorAll('.service-tabs a').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.service-tabs a').forEach((x) => x.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
