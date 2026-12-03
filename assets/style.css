@@ -428,7 +428,7 @@ html.js [data-reveal]{opacity:1;transform:none}
 @media (max-width:760px){.team-list{column-gap:0}}
 
 /* widen the editorial field; halve the side safety area */
-:root{--max:1440px;--gut:clamp(18px,4.6vw,66px)}
+:root{--max:1680px;--gut:clamp(18px,4.6vw,66px)}
 @media (max-width:760px){:root{--gut:20px}}
 
 /* Behind the scenes — mirrored from the reference: full-bleed black, giant title, masonry collage */
@@ -690,3 +690,10 @@ html.js [data-reveal]{opacity:1;transform:none}
 .founder-card{background:#F2F2F2}
 
 .service-card .card-en{font-size:8px!important;line-height:1.6}
+
+/* large-screen Chinese display scale */
+.display{font-size:clamp(42px,6vw,126px)}
+.section-title{font-size:clamp(36px,4.8vw,72px)}
+@media (min-width: 1200px){
+  .hero-side-card h2{font-size:clamp(46px,3vw,56px)}
+}
