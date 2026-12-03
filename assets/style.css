@@ -612,3 +612,81 @@ html.js [data-reveal]{opacity:1;transform:none}
   .service-grid.five .service-card:nth-child(4) .service-top,
   .service-grid.five .service-card:nth-child(5) .service-top{top:20px}
 }
+
+/* 1. center the “只做家装” card in the hero */
+@media (min-width: 1200px){
+  .hero-grid{min-height:calc(100svh - 250px);align-items:center}
+}
+
+/* 2. Chinese primary, English secondary */
+.hero-en{font-size:clamp(20px,2vw,28px);line-height:1.18}
+.en-display{font-size:clamp(16px,1.65vw,21px);line-height:1.25}
+.hero-sub{font-size:clamp(16px,1.35vw,19px)}
+.hero-sub-en{font-size:9px;line-height:1.7;max-width:600px}
+.section-note{font-size:14px;line-height:1.8;max-width:340px}
+.section-note .en{font-size:7px;line-height:1.6;margin-top:6px}
+.split .body{font-size:15px;line-height:1.85}
+.split .body .en{font-size:7px;line-height:1.6}
+.principle p{font-size:14px;line-height:1.75}
+.founder-card p{font-size:13px;line-height:1.75}
+.founder-card .en{font-size:6px;line-height:1.65}
+.team-list div{font-size:13px}
+.team-list small{font-size:6px}
+.service-card h3{font-size:clamp(26px,2.5vw,36px)}
+.service-card p{font-size:14px;line-height:1.7}
+.service-card .en{font-size:6px}
+.card-en{font-size:8px;line-height:1.6}
+.case-card h3{font-size:clamp(26px,2.1vw,30px)}
+.case-card p{font-size:13px;line-height:1.75}
+.case-card .case-en{font-size:7px}
+.case-card .case-en-body{font-size:7px}
+.case-small b{font-size:13px}
+.case-small span{font-size:6px}
+.stat span{font-size:12px}
+.stat small{font-size:6px}
+.benchmark .body{font-size:15px;line-height:1.85}
+.bench-card h3{font-size:30px}
+.bench-card .en{font-size:6px}
+.faq-intro p{font-size:14px;line-height:1.8}
+.faq-item summary{font-size:15px}
+.faq-item summary .en{font-size:6px}
+.faq-answer{font-size:14px;line-height:1.8}
+.faq-answer .en{font-size:7px;line-height:1.6}
+.field label{font-size:10px}
+.field input,.field select,.field textarea{font-size:14px}
+.consent{font-size:12px}
+.channel{font-size:13px}
+.nav a,.nav a:first-child,.nav a:nth-child(2),.nav a:nth-child(3),.nav a:nth-child(4),.nav a:nth-child(5){font-size:13px}
+.nav a small{font-size:5.5px}
+.header-cta{font-size:13px}
+.header-cta small{font-size:5.5px}
+.btn-blue,.btn-white{font-size:13px}
+.btn-blue small,.btn-white small{font-size:6px}
+.text-link{font-size:13px}
+.text-link small{font-size:7px}
+.eyebrow{font-size:10px}
+.eyebrow span{font-size:7px}
+.hero-side-card .card-top{font-size:6px}
+.hero-side-card .en-title{font-size:7px}
+.hero-side-card .foot{font-size:8px}
+.data-row span{font-size:14px}
+.data-row span small{font-size:7px}
+.trust-item b{font-size:14px}
+.trust-item span{font-size:6px}
+.timeline div{font-size:13px}
+.timeline strong{font-size:7px}
+.footer-brand p{font-size:11px}
+.footer-col a,.footer-col p{font-size:12px}
+.footer-col h3{font-size:6px}
+.footer-bottom{font-size:6px}
+@media (min-width: 1101px){
+  .service-grid.five{grid-template-rows:repeat(3,280px)}
+  .service-grid.five .service-card:nth-child(3) h3{font-size:clamp(38px,3.8vw,54px)}
+}
+
+/* 3. neutral gray, no warm cast */
+:root{--off:#F2F2F2;--line:#DCDCDC}
+.section.off{background:#F2F2F2}
+.founder-card{background:#F2F2F2}
+
+.service-card .card-en{font-size:8px!important;line-height:1.6}
