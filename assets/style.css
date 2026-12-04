@@ -926,3 +926,11 @@ a.bench-card{display:block;cursor:pointer;transition:transform .25s ease,box-sha
 .bench-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;color:#fff;font-size:12px;font-weight:700;letter-spacing:-.01em}
 .bench-cta span{font-size:14px;font-weight:400}
 a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,134,.24),inset 0 1px 0 rgba(255,255,255,.3)}
+
+/* keep the nav glass the same color at rest and on scroll */
+.nav{background:rgba(248,249,251,.58)}
+.site-header.is-scrolled .nav,
+.page-light .site-header .nav{
+  background:rgba(248,249,251,.58);
+  border-color:rgba(255,255,255,.30);
+}
