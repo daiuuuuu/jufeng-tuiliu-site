@@ -949,3 +949,9 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .diagnostic-output b{display:block;margin-top:22px;font-size:15px;line-height:1.25}
 .diagnostic-output p{margin-top:6px;font-size:11px;line-height:1.65;color:var(--muted)}
 @media (max-width:900px){.diagnostic-output{grid-template-columns:1fr}}
+
+/* FAQ always expanded */
+.faq-question{padding:16px 0 6px;font-size:14px;font-weight:700;line-height:1.5}
+.faq-question .en{display:block;font-size:7px;margin-top:4px;color:#8A9095;font-weight:400}
+.faq-answer{display:block;padding:0 0 18px;font-size:12px;line-height:1.8;color:var(--muted);max-width:760px}
+@media (min-width:1600px){.faq-question{font-size:15px}.faq-question .en{font-size:6px}.faq-answer{font-size:14px}}
