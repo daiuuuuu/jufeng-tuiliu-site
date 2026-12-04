@@ -1175,3 +1175,16 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 }
 
 .page-contact .hero-video{opacity:.14;filter:grayscale(1) contrast(1.1) brightness(.82)}
+
+/* faint film behind the services block */
+.service-intro-section{position:relative;overflow:hidden;isolation:isolate}
+.section-video{
+  position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;
+  opacity:.12;filter:grayscale(1) contrast(1.06) brightness(1.0);
+  mix-blend-mode:multiply;pointer-events:none;
+}
+.service-intro-section .wrap{position:relative;z-index:2}
+@media (max-width:760px){.section-video{opacity:.08}}
+
+/* service block film is only a texture behind the cards */
+.section-video{opacity:.10;filter:grayscale(1) contrast(1.1) brightness(1.1);mix-blend-mode:multiply}
