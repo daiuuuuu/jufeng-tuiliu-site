@@ -1211,3 +1211,26 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .service-organic .svc-hero-video{opacity:.03}
   .section-video{opacity:.03}
 }
+
+/* quarter of the original film opacity */
+.hero-video{opacity:.075}
+.page-home .hero-video{opacity:.065}
+.page-about .hero.dark .hero-video{opacity:.06!important}
+.page-work .hero.dark .hero-video{opacity:.06!important}
+.page-contact .hero-video{opacity:.035}
+.resources-hero .hero-video{opacity:.075}
+.svc-hero-video{opacity:.06}
+.service-organic .svc-hero-video{opacity:.02}
+.service-paid-video .svc-hero-video,.service-geo .svc-hero-video{opacity:.08}
+.section-video{opacity:.025}
+@media (max-width:760px){
+  .hero-video{opacity:.055}
+  .page-home .hero-video{opacity:.055}
+  .page-about .hero.dark .hero-video{opacity:.05!important}
+  .page-work .hero.dark .hero-video{opacity:.05!important}
+  .page-contact .hero-video{opacity:.0375}
+  .resources-hero .hero-video{opacity:.06}
+  .svc-hero-video{opacity:.05}
+  .service-organic .svc-hero-video{opacity:.015}
+  .section-video{opacity:.015}
+}
