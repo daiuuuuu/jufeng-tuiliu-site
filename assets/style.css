@@ -905,3 +905,6 @@ html.js [data-reveal]{opacity:1;transform:none}
 .service-grid.seven .service-card{cursor:pointer}
 .service-card-hit{position:absolute;inset:0;z-index:8;border-radius:inherit}
 .service-card-hit:focus-visible{outline:2px solid var(--blue);outline-offset:-3px}
+
+/* no top meta row inside service cards */
+.service-grid.seven .service-card{padding:24px}
