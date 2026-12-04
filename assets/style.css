@@ -955,3 +955,27 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .faq-question .en{display:block;font-size:7px;margin-top:4px;color:#8A9095;font-weight:400}
 .faq-answer{display:block;padding:0 0 18px;font-size:12px;line-height:1.8;color:var(--muted);max-width:760px}
 @media (min-width:1600px){.faq-question{font-size:15px}.faq-question .en{font-size:6px}.faq-answer{font-size:14px}}
+
+/* dark surfaces: black, white and grays only */
+.on-dark .text-link:hover,
+.section.dark .text-link:hover{color:#fff;opacity:.72}
+.case-card .metric-label{color:rgba(255,255,255,.56)}
+.on-dark .btn-white:hover,
+.section.dark .btn-white:hover{background:#fff!important;border-color:#fff!important;color:#0A0A0C!important}
+.footer-actions .btn-white:hover{background:#E6E6E6;border-color:#E6E6E6;color:#0A0A0C}
+.site-header.on-dark .header-cta:hover{background:rgba(255,255,255,.86);border-color:transparent;color:#0A0A0C}
+.section.dark .bench-card,
+.on-dark .bench-card{
+  background:#111;border-color:rgba(255,255,255,.18);
+  box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18);
+}
+.section.dark .bench-card::before,
+.on-dark .bench-card::before{background:linear-gradient(135deg,rgba(255,255,255,.08),transparent 46%)}
+
+/* keep white blocks inside dark sections legible and monochrome */
+.case-small{color:var(--ink)}
+.on-dark .btn-white,
+.section.dark .btn-white{background:#fff!important;border-color:#fff!important;color:#0A0A0C!important}
+
+.on-dark .section-intro .mono::before,
+.section.dark .section-intro .mono::before{background:#fff}
