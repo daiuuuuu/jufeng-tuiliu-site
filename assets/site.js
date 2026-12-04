@@ -65,6 +65,37 @@
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
   }
 
+  const serviceTrigger = document.querySelector('[data-service-menu]');
+  const serviceMenu = document.getElementById('serviceMenu');
+  if (serviceTrigger && serviceMenu) {
+    let serviceTimer;
+    const setServiceMenu = (open) => {
+      window.clearTimeout(serviceTimer);
+      serviceMenu.classList.toggle('open', open);
+      serviceMenu.setAttribute('aria-hidden', String(!open));
+      serviceTrigger.setAttribute('aria-expanded', String(open));
+    };
+    const openServiceMenu = () => setServiceMenu(true);
+    const closeServiceMenu = () => {
+      window.clearTimeout(serviceTimer);
+      serviceTimer = window.setTimeout(() => setServiceMenu(false), 120);
+    };
+    serviceTrigger.addEventListener('mouseenter', openServiceMenu);
+    serviceTrigger.addEventListener('focus', openServiceMenu);
+    serviceTrigger.addEventListener('mouseleave', closeServiceMenu);
+    serviceTrigger.addEventListener('blur', closeServiceMenu);
+    serviceMenu.addEventListener('mouseenter', openServiceMenu);
+    serviceMenu.addEventListener('mouseleave', closeServiceMenu);
+    serviceMenu.addEventListener('focusin', openServiceMenu);
+    serviceMenu.addEventListener('focusout', closeServiceMenu);
+    document.addEventListener('click', (e) => {
+      if (!serviceMenu.contains(e.target) && !serviceTrigger.contains(e.target)) setServiceMenu(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setServiceMenu(false);
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeMenu();
   });
