@@ -1074,3 +1074,19 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 
 .site-header.on-dark .nav a.active{color:#fff!important}
 .site-header.on-dark .nav a.active small{color:rgba(255,255,255,.55)!important}
+
+/* service hero background film */
+.svc-hero{isolation:isolate}
+.svc-hero-video{
+  position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;
+  opacity:.72;pointer-events:none;
+  filter:grayscale(1) contrast(1.1) brightness(.72);
+  mix-blend-mode:luminosity;
+}
+.svc-hero::after{
+  content:"";position:absolute;inset:0;z-index:1;display:block;pointer-events:none;
+  background:linear-gradient(90deg,rgba(24,86,179,.84) 0%,rgba(24,86,179,.48) 52%,rgba(15,63,134,.76) 100%);
+}
+.svc-hero::before{z-index:2}
+.svc-hero .wrap{z-index:3}
+@media (max-width:760px){.svc-hero-video{opacity:.62;object-position:center}}
