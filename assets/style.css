@@ -237,7 +237,7 @@ body.menu-open{overflow:hidden}
 
 /* FAQ */
 .faq-grid{display:grid;grid-template-columns:.8fr 1.4fr;gap:clamp(40px,8vw,110px);align-items:start}
-.faq-intro{position:sticky;top:112px}
+.faq-intro{position:static}
 .faq-intro p{font-size:12px;line-height:1.8;color:var(--muted);max-width:310px;margin-top:18px}
 .faq-list{border-top:1px solid var(--ink)}
 .faq-item{border-bottom:1px solid var(--line)}
