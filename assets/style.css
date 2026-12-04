@@ -1284,3 +1284,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .why-stats strong{font-size:64px}
   .why-copy h3{font-size:32px}
 }
+
+/* closing CTA stays on the black end block */
+.final-cta{background:var(--ink);color:#fff}
+.final-cta .btn-white{background:#fff!important;border-color:#fff!important;color:#0A0A0C!important}
