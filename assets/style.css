@@ -1188,3 +1188,26 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 
 /* service block film is only a texture behind the cards */
 .section-video{opacity:.10;filter:grayscale(1) contrast(1.1) brightness(1.1);mix-blend-mode:multiply}
+
+/* halve the film opacity again */
+.hero-video{opacity:.15}
+.page-home .hero-video{opacity:.13}
+.page-about .hero.dark .hero-video{opacity:.12!important}
+.page-work .hero.dark .hero-video{opacity:.12!important}
+.page-contact .hero-video{opacity:.07}
+.resources-hero .hero-video{opacity:.15}
+.svc-hero-video{opacity:.12}
+.service-organic .svc-hero-video{opacity:.04}
+.service-paid-video .svc-hero-video,.service-geo .svc-hero-video{opacity:.16}
+.section-video{opacity:.05}
+@media (max-width:760px){
+  .hero-video{opacity:.11}
+  .page-home .hero-video{opacity:.11}
+  .page-about .hero.dark .hero-video{opacity:.10!important}
+  .page-work .hero.dark .hero-video{opacity:.10!important}
+  .page-contact .hero-video{opacity:.075}
+  .resources-hero .hero-video{opacity:.12}
+  .svc-hero-video{opacity:.10}
+  .service-organic .svc-hero-video{opacity:.03}
+  .section-video{opacity:.03}
+}
