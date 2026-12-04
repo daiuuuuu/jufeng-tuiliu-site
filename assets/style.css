@@ -920,3 +920,9 @@ html.js [data-reveal]{opacity:1;transform:none}
 }
 .bench-card::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.18),transparent 46%);pointer-events:none}
 .bench-card > *{position:relative;z-index:1}
+
+/* benchmark card is the CTA */
+a.bench-card{display:block;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+.bench-cta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;color:#fff;font-size:12px;font-weight:700;letter-spacing:-.01em}
+.bench-cta span{font-size:14px;font-weight:400}
+a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,134,.24),inset 0 1px 0 rgba(255,255,255,.3)}
