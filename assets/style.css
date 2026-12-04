@@ -1068,3 +1068,9 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 /* dark header active nav stays monochrome */
 .site-header.on-dark .nav a.active{color:#fff}
 .site-header.on-dark .nav a.active::after{background:#fff}
+
+/* service detail heroes use the brand blue */
+.svc-hero{background:var(--blue)}
+
+.site-header.on-dark .nav a.active{color:#fff!important}
+.site-header.on-dark .nav a.active small{color:rgba(255,255,255,.55)!important}
