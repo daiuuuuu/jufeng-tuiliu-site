@@ -1294,3 +1294,8 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .why-brand img{width:clamp(50px,4.4vw,76px);height:auto;filter:brightness(0) invert(1)}
 .why-brand span{font-size:clamp(54px,6.8vw,108px);line-height:.88;font-weight:900;letter-spacing:-.075em;color:#fff}
 @media (max-width:760px){.why-brand img{width:44px}.why-brand span{font-size:clamp(46px,12vw,64px)}}
+
+/* make the brand mark read larger than the wordmark */
+.why-brand{gap:clamp(18px,1.8vw,28px)}
+.why-brand img{width:clamp(68px,7vw,128px)}
+@media (max-width:760px){.why-brand img{width:58px}.why-brand{gap:14px}}
