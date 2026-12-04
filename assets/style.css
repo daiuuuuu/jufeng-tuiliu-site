@@ -1234,3 +1234,9 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .service-organic .svc-hero-video{opacity:.015}
   .section-video{opacity:.015}
 }
+
+/* service pages: stronger brand blue, film nearly gone */
+.svc-hero{background:linear-gradient(135deg,#1E63C8 0%,#1856B3 54%,#12499C 100%)}
+.svc-hero::after{background:linear-gradient(90deg,rgba(30,99,200,.90) 0%,rgba(24,86,179,.82) 52%,rgba(18,73,156,.90) 100%)}
+.svc-hero-video{opacity:.04}
+@media (max-width:760px){.svc-hero-video{opacity:.03}}
