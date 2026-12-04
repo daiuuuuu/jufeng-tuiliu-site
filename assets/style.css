@@ -1127,3 +1127,51 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .hero.dark .hero-video{opacity:.18}
 .resources-hero .hero-video{opacity:.28}
 .svc-hero-video{opacity:.22}
+
+/* tune each page's film so it reads as a faint image, not a flat panel */
+.hero-video{opacity:.30}
+.page-home .hero-video{opacity:.30}
+.page-about .hero-video{opacity:.30;filter:grayscale(1) contrast(1.08) brightness(1.22)}
+.page-work .hero-video{opacity:.38;filter:grayscale(1) contrast(1.1) brightness(1.65)}
+.page-contact .hero-video{opacity:.26}
+.resources-hero .hero-video{opacity:.44;filter:grayscale(1) contrast(1.08) brightness(1.12);mix-blend-mode:multiply}
+.resources-hero::after{background:rgba(242,242,242,.78)}
+
+.svc-hero-video{opacity:.30;filter:grayscale(1) contrast(1.06) brightness(1.18)}
+.svc-hero::after{background:linear-gradient(90deg,rgba(24,86,179,.86) 0%,rgba(24,86,179,.62) 52%,rgba(15,63,134,.82) 100%)}
+.service-organic .svc-hero-video{opacity:.10;filter:grayscale(1) contrast(1.05) brightness(.86)}
+.service-paid-video .svc-hero-video,.service-geo .svc-hero-video{opacity:.40;filter:grayscale(1) contrast(1.05) brightness(1.55)}
+.service-setup .svc-hero-video,.service-conversion .svc-hero-video{opacity:.24}
+@media (max-width:760px){
+  .hero-video{opacity:.24}
+  .resources-hero .hero-video{opacity:.36}
+  .svc-hero-video{opacity:.24}
+  .service-organic .svc-hero-video{opacity:.08}
+}
+
+.page-about .hero.dark .hero-video{opacity:.28!important;filter:grayscale(1) contrast(1.08) brightness(1.3)}
+.page-work .hero.dark .hero-video{opacity:.34!important;filter:grayscale(1) contrast(1.1) brightness(1.7)}
+.page-contact .hero-video{filter:grayscale(1) contrast(1.08) brightness(1.08)}
+
+/* final balance: faint but present */
+.page-home .hero-video{opacity:.26}
+.page-about .hero.dark .hero-video{opacity:.24!important;filter:grayscale(1) contrast(1.12) brightness(.92)}
+.page-work .hero.dark .hero-video{opacity:.24!important;filter:grayscale(1) contrast(1.12) brightness(1.08)}
+.page-contact .hero-video{opacity:.18;filter:grayscale(1) contrast(1.1) brightness(.88)}
+.resources-hero .hero-video{opacity:.30;filter:grayscale(1) contrast(1.08) brightness(.98);mix-blend-mode:multiply}
+.resources-hero::after{background:rgba(242,242,242,.82)}
+.svc-hero-video{opacity:.24;filter:grayscale(1) contrast(1.08) brightness(1.02)}
+.svc-hero::after{background:linear-gradient(90deg,rgba(24,86,179,.88) 0%,rgba(24,86,179,.68) 52%,rgba(15,63,134,.86) 100%)}
+.service-organic .svc-hero-video{opacity:.08;filter:grayscale(1) contrast(1.05) brightness(.86)}
+.service-paid-video .svc-hero-video,.service-geo .svc-hero-video{opacity:.32;filter:grayscale(1) contrast(1.05) brightness(1.32)}
+@media (max-width:760px){
+  .page-home .hero-video{opacity:.22}
+  .page-about .hero.dark .hero-video{opacity:.20!important}
+  .page-work .hero.dark .hero-video{opacity:.20!important}
+  .page-contact .hero-video{opacity:.15}
+  .resources-hero .hero-video{opacity:.24}
+  .svc-hero-video{opacity:.20}
+  .service-organic .svc-hero-video{opacity:.06}
+}
+
+.page-contact .hero-video{opacity:.14;filter:grayscale(1) contrast(1.1) brightness(.82)}
