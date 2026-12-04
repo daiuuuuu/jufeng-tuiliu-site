@@ -1090,3 +1090,40 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .svc-hero::before{z-index:2}
 .svc-hero .wrap{z-index:3}
 @media (max-width:760px){.svc-hero-video{opacity:.62;object-position:center}}
+
+/* all page heroes: faint themed film backgrounds */
+.hero,.contact-hero,.resources-hero{position:relative;overflow:hidden;isolation:isolate}
+.hero-video{
+  position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;
+  opacity:.26;pointer-events:none;
+  filter:grayscale(1) contrast(1.12) brightness(.62);
+  mix-blend-mode:luminosity;
+}
+.home-hero .hero-video,.contact-hero .hero-video{opacity:.24}
+.hero.dark .hero-video{opacity:.20}
+.hero-inner,.contact-hero .wrap{position:relative;z-index:2}
+.contact-hero{isolation:isolate}
+.resources-hero::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:rgba(242,242,242,.88);
+}
+.resources-hero .wrap{position:relative;z-index:2}
+.resources-hero .hero-video{opacity:.34;filter:grayscale(1) contrast(1.08) brightness(.78);mix-blend-mode:multiply}
+
+/* service page films are deliberately faint */
+.svc-hero-video{opacity:.28;filter:grayscale(1) contrast(1.12) brightness(.58)}
+.svc-hero::after{background:linear-gradient(90deg,rgba(24,86,179,.92) 0%,rgba(24,86,179,.74) 52%,rgba(15,63,134,.88) 100%)}
+
+@media (max-width:760px){
+  .hero-video{opacity:.20}
+  .home-hero .hero-video,.contact-hero .hero-video{opacity:.20}
+  .resources-hero .hero-video{opacity:.24}
+  .svc-hero-video{opacity:.22}
+}
+
+/* keep film backgrounds deliberately faint */
+.hero-video{opacity:.22}
+.home-hero .hero-video,.contact-hero .hero-video{opacity:.18}
+.hero.dark .hero-video{opacity:.18}
+.resources-hero .hero-video{opacity:.28}
+.svc-hero-video{opacity:.22}

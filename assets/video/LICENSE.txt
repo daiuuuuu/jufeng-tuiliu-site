@@ -1,5 +1,19 @@
-﻿Interior architecture background video
-Source: Mixkit, clip ID 3090
+All hero background videos
+Source: Mixkit (https://mixkit.co)
 License: Mixkit Stock Video Free License (commercial and personal use, modification and distribution allowed, no attribution required)
-https://mixkit.co/free-stock-video/x-3090/
-Downloaded for use as the hero background on the service detail pages of this site.
+
+Clips by page:
+hero-home.mp4          Mixkit 4170
+hero-about.mp4         Mixkit 4809
+hero-work.mp4          Mixkit 1439
+hero-resources.mp4     Mixkit 44818
+hero-contact.mp4       Mixkit 3090
+svc-ip.mp4             Mixkit 2374
+svc-setup.mp4          Mixkit 15840
+svc-organic.mp4        Mixkit 1512
+svc-paid-video.mp4     Mixkit 46353
+svc-media.mp4          Mixkit 49845
+svc-geo.mp4            Mixkit 99786
+svc-conversion.mp4     Mixkit 3091
+
+Downloaded for use as faint background video on this site.
