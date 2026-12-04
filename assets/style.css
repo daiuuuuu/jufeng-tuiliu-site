@@ -1288,3 +1288,9 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 /* closing CTA stays on the black end block */
 .final-cta{background:var(--ink);color:#fff}
 .final-cta .btn-white{background:#fff!important;border-color:#fff!important;color:#0A0A0C!important}
+
+/* why-us heading uses the logo mark + wordmark */
+.why-brand{display:flex;align-items:center;gap:clamp(14px,1.6vw,24px);margin-top:clamp(22px,3vw,36px)}
+.why-brand img{width:clamp(50px,4.4vw,76px);height:auto;filter:brightness(0) invert(1)}
+.why-brand span{font-size:clamp(54px,6.8vw,108px);line-height:.88;font-weight:900;letter-spacing:-.075em;color:#fff}
+@media (max-width:760px){.why-brand img{width:44px}.why-brand span{font-size:clamp(46px,12vw,64px)}}
