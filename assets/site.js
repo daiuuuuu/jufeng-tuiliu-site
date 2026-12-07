@@ -118,6 +118,41 @@
     });
   });
 
+  const principleTabs = Array.from(document.querySelectorAll('.principle-tab'));
+  if (principleTabs.length) {
+    const principlePanels = Array.from(document.querySelectorAll('.principle-panel'));
+    const principleCount = document.getElementById('principleCount');
+    const activatePrinciple = (index) => {
+      principleTabs.forEach((tab, i) => {
+        const active = i === index;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      principlePanels.forEach((panel, i) => {
+        panel.classList.toggle('is-active', i === index);
+        panel.hidden = i !== index;
+      });
+      if (principleCount) principleCount.textContent = `0${index + 1} / 04`;
+    };
+    principleTabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activatePrinciple(index));
+      tab.addEventListener('keydown', (event) => {
+        let next = index;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % principleTabs.length;
+        if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index - 1 + principleTabs.length) % principleTabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = principleTabs.length - 1;
+        if (next !== index) {
+          event.preventDefault();
+          activatePrinciple(next);
+          principleTabs[next].focus();
+        }
+      });
+    });
+    activatePrinciple(0);
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();

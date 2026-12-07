@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261203by">
+<link rel="stylesheet" href="assets/style.css?v=20261203bz">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="page-about">
@@ -169,17 +169,60 @@
     </div>
   </section>
 
-  <section class="section off">
+  <section class="section principles-section" id="principles">
     <div class="wrap">
-      <div class="section-intro">
-        <div><p class="mono">04 / 理念 <em>PHILOSOPHY</em></p><h2 class="section-title">四条理念</h2><span class="en-display">Four beliefs.</span></div>
-        <p class="section-note">不是口号，是判断项目和做决策的四个标准。<span class="en">How we judge a project and make a decision.</span></p>
+      <div class="principles-head">
+        <div>
+          <p class="principles-kicker">04 / 理念 <span>OUR PRINCIPLES</span></p>
+          <h2>四条理念<br><span>不是口号</span></h2>
+        </div>
+        <span class="principles-count" id="principleCount">01 / 04</span>
       </div>
-      <div class="principles">
-        <div class="principle"><span class="num">01 / OUTCOME</span><div><h3>以结果为导向</h3><p>内容、投放和到店，最后都看同一个结果。</p></div></div>
-        <div class="principle"><span class="num">02 / DATA</span><div><h3>数据先行</h3><p>每一个决策都有原因。</p></div></div>
-        <div class="principle"><span class="num">03 / STRUCTURE</span><div><h3>结构主义</h3><p>一切行为足够清晰。</p></div></div>
-        <div class="principle"><span class="num">04 / FACTS</span><div><h3>实事求是</h3><p>每一个结论都有依据。</p></div></div>
+      <div class="principles-layout">
+        <div class="principle-tabs" role="tablist" aria-label="四条理念">
+          <button class="principle-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="principle-0" id="principle-tab-0"><span>01</span><strong>以结果为导向</strong></button>
+          <button class="principle-tab" type="button" role="tab" aria-selected="false" aria-controls="principle-1" id="principle-tab-1"><span>02</span><strong>数据先行</strong></button>
+          <button class="principle-tab" type="button" role="tab" aria-selected="false" aria-controls="principle-2" id="principle-tab-2"><span>03</span><strong>结构主义</strong></button>
+          <button class="principle-tab" type="button" role="tab" aria-selected="false" aria-controls="principle-3" id="principle-tab-3"><span>04</span><strong>实事求是</strong></button>
+        </div>
+
+        <div class="principle-panels">
+          <article class="principle-panel is-active" id="principle-0" role="tabpanel" aria-labelledby="principle-tab-0">
+            <div class="principle-index">01</div>
+            <div class="principle-copy"><h3>以结果为导向</h3><p>内容、投放和到店，最后都看同一个结果。</p></div>
+            <figure class="principle-figure">
+              <svg viewBox="0 0 560 300" role="img" aria-label="结果曲线示意图"><path d="M58 245H520M58 245V46" fill="none" stroke="#B9BEC4"/><path d="M58 236l35-8 31 5 32-34 29 13 33-42 27 16 35-31 28 19 30-39 27 12 35-33 26 15 34-42 26 12 34-26" fill="none" stroke="#0A0A0C" stroke-width="2"/><circle cx="478" cy="103" r="4" fill="#1856B3"/><path d="M58 46h12M508 245h12M58 46v10M58 245h10" fill="none" stroke="#8A9095"/><text x="58" y="22" font-family="monospace" font-size="9" fill="#8A9095">OUTCOME / 结果</text><text x="468" y="276" font-family="monospace" font-size="9" fill="#8A9095">FIG. 01</text></svg>
+              <figcaption>Fig. 01 <span>结果 / OUTCOME</span></figcaption>
+            </figure>
+          </article>
+
+          <article class="principle-panel" id="principle-1" role="tabpanel" aria-labelledby="principle-tab-1" hidden>
+            <div class="principle-index">02</div>
+            <div class="principle-copy"><h3>数据先行</h3><p>每一个决策都有原因。</p></div>
+            <figure class="principle-figure">
+              <svg viewBox="0 0 560 300" role="img" aria-label="数据分布示意图"><path d="M58 245H520M58 245V46" fill="none" stroke="#B9BEC4"/><g fill="#0A0A0C"><circle cx="105" cy="211" r="3"/><circle cx="145" cy="190" r="3"/><circle cx="182" cy="202" r="3"/><circle cx="218" cy="165" r="3"/><circle cx="254" cy="176" r="3"/><circle cx="294" cy="132" r="3"/><circle cx="330" cy="149" r="3"/><circle cx="370" cy="114" r="3"/><circle cx="410" cy="125" r="3"/><circle cx="454" cy="86" r="3"/></g><path d="M82 226l72-36 74-26 74-35 76-28 76-29" fill="none" stroke="#1856B3" stroke-width="2" stroke-dasharray="5 6"/><path d="M58 46h12M508 245h12M58 46v10M58 245h10" fill="none" stroke="#8A9095"/><text x="58" y="22" font-family="monospace" font-size="9" fill="#8A9095">DATA / 数据</text><text x="468" y="276" font-family="monospace" font-size="9" fill="#8A9095">FIG. 02</text></svg>
+              <figcaption>Fig. 02 <span>数据 / DATA</span></figcaption>
+            </figure>
+          </article>
+
+          <article class="principle-panel" id="principle-2" role="tabpanel" aria-labelledby="principle-tab-2" hidden>
+            <div class="principle-index">03</div>
+            <div class="principle-copy"><h3>结构主义</h3><p>一切行为足够清晰。</p></div>
+            <figure class="principle-figure">
+              <svg viewBox="0 0 560 300" role="img" aria-label="结构连接示意图"><g fill="none" stroke="#B9BEC4"><rect x="78" y="74" width="126" height="64"/><rect x="78" y="170" width="126" height="64"/><rect x="236" y="122" width="126" height="64"/><rect x="394" y="52" width="112" height="64"/><rect x="394" y="188" width="112" height="64"/></g><g fill="none" stroke="#0A0A0C" stroke-width="1.5"><path d="M204 106h32M204 202h32M362 154h32M362 84h32v70M362 220h32v-66"/></g><g fill="#1856B3"><circle cx="236" cy="106" r="3"/><circle cx="236" cy="202" r="3"/><circle cx="394" cy="154" r="3"/></g><g font-family="monospace" font-size="9" fill="#6E7378"><text x="92" y="103">CONTENT</text><text x="92" y="200">MEDIA</text><text x="250" y="151">HANDOFF</text><text x="408" y="81">STORE</text><text x="408" y="217">SALES</text></g><path d="M58 46h12M508 245h12M58 46v10M58 245h10" fill="none" stroke="#8A9095"/><text x="58" y="22" font-family="monospace" font-size="9" fill="#8A9095">STRUCTURE / 结构</text><text x="468" y="276" font-family="monospace" font-size="9" fill="#8A9095">FIG. 03</text></svg>
+              <figcaption>Fig. 03 <span>结构 / STRUCTURE</span></figcaption>
+            </figure>
+          </article>
+
+          <article class="principle-panel" id="principle-3" role="tabpanel" aria-labelledby="principle-tab-3" hidden>
+            <div class="principle-index">04</div>
+            <div class="principle-copy"><h3>实事求是</h3><p>每一个结论都有依据。</p></div>
+            <figure class="principle-figure">
+              <svg viewBox="0 0 560 300" role="img" aria-label="依据柱状示意图"><path d="M58 245H520M58 245V46" fill="none" stroke="#B9BEC4"/><g fill="#0A0A0C"><rect x="92" y="194" width="34" height="51"/><rect x="158" y="166" width="34" height="79"/><rect x="224" y="178" width="34" height="67"/><rect x="290" y="128" width="34" height="117"/><rect x="356" y="148" width="34" height="97"/><rect x="422" y="96" width="34" height="149"/></g><path d="M58 96h462" stroke="#1856B3" stroke-width="1" stroke-dasharray="4 5"/><g font-family="monospace" font-size="8" fill="#8A9095"><text x="92" y="264">01</text><text x="158" y="264">02</text><text x="224" y="264">03</text><text x="290" y="264">04</text><text x="356" y="264">05</text><text x="422" y="264">06</text></g><path d="M58 46h12M508 245h12M58 46v10M58 245h10" fill="none" stroke="#8A9095"/><text x="58" y="22" font-family="monospace" font-size="9" fill="#8A9095">EVIDENCE / 依据</text><text x="468" y="276" font-family="monospace" font-size="9" fill="#8A9095">FIG. 04</text></svg>
+              <figcaption>Fig. 04 <span>依据 / EVIDENCE</span></figcaption>
+            </figure>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -210,7 +253,7 @@
     <div class="footer-bottom"><span>© <span id="year">2026</span> 科奕特克网络科技（苏州）有限公司 / HUIFENG TUILIU</span><span>深耕家装投流 / HOME RENOVATION MEDIA</span></div>
   </div>
 </footer>
-<script src="assets/site.js?v=20261203by"></script>
+<script src="assets/site.js?v=20261203bz"></script>
 </body>
 </html>
 
