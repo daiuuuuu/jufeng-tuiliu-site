@@ -1396,3 +1396,40 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .why-brand--stage img{width:40px}
   .why-brand--stage span{font-size:30px}
 }
+
+/* compact why-us within a 1960 x 1080 screen */
+.why-us{padding-top:clamp(46px,5vw,66px);padding-bottom:clamp(42px,4.5vw,58px)}
+.why-title{font-size:clamp(42px,4.8vw,82px);line-height:.9;margin-top:clamp(16px,2vw,24px)}
+.why-head{gap:clamp(26px,4vw,60px)}
+.why-head-copy .why-lede{font-size:clamp(13px,1.05vw,16px);line-height:1.65}
+.why-head-copy .why-lede-en{font-size:7px;line-height:1.55;margin-top:7px}
+.why-stats{margin-top:clamp(20px,2.5vw,30px)}
+.why-stats > div{min-height:118px;padding:16px 16px 14px}
+.why-stats strong{font-size:clamp(40px,3.6vw,56px)}
+.why-stats span{font-size:6.5px;margin-top:12px}
+.why-stats p{font-size:10px;line-height:1.55;margin-top:5px}
+.why-grid{margin-top:clamp(22px,2.8vw,32px);gap:clamp(30px,5vw,80px)}
+.why-copy h3{font-size:clamp(26px,2.4vw,36px);line-height:1.05;margin-top:10px}
+.why-copy > p:not(.mono):not(.en){font-size:11px;line-height:1.65;margin-top:12px}
+.why-copy .en{font-size:7px;line-height:1.55;margin-top:8px}
+.why-list > div{padding:9px 0 10px}
+.why-list strong{font-size:13px}
+.why-list small{font-size:6px;margin-top:2px}
+.why-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-top:clamp(20px,2.6vw,30px)}
+.why-footer .why-note{margin:0;font-size:6px;line-height:1.6;max-width:720px}
+.why-brand--signature{position:static;margin:0;display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.why-brand--signature img{width:42px}
+.why-brand--signature span{font-size:28px;line-height:.9;letter-spacing:-.065em}
+@media (max-width:1100px){
+  .why-us{padding-top:52px;padding-bottom:48px}
+  .why-title{font-size:clamp(48px,8vw,76px)}
+  .why-stats > div{min-height:0}
+  .why-footer{display:block}
+  .why-brand--signature{margin-top:18px;justify-content:flex-end}
+}
+@media (max-width:760px){
+  .why-title{font-size:clamp(42px,11vw,58px)}
+  .why-footer .why-note{max-width:none}
+  .why-brand--signature img{width:36px}
+  .why-brand--signature span{font-size:24px}
+}
