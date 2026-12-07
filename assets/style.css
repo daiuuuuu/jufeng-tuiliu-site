@@ -1687,3 +1687,15 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   font-weight:400;
   margin-top:10px;
 }
+
+/* revert culture English to small mono */
+.principles-head .principles-en{
+  font-family:var(--mono);font-size:8px;line-height:1.6;letter-spacing:.06em;
+  color:#9AA0A5;text-transform:uppercase;font-style:normal;font-weight:400;margin-top:16px;
+}
+/* art serif under 公司实力 */
+.about-overview-section .section-intro .en-display{
+  font-family:var(--serif);font-size:clamp(26px,2.5vw,44px);line-height:1.05;
+  letter-spacing:-.035em;color:var(--blue);font-style:italic;font-weight:400;
+  margin-top:10px;max-width:none;
+}
