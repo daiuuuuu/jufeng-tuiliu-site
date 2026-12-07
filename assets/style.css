@@ -1584,3 +1584,8 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .cap-strip{display:flex;border-radius:999px;padding:4px}
   .cap-strip a{flex:0 0 auto;justify-content:center;padding:12px 14px;border-radius:999px}
 }
+
+/* black diagnostic section */
+.diagnostic-section .bench-card{background:#111;border-color:rgba(255,255,255,.18)}
+.diagnostic-section .bench-card .data-row{border-bottom-color:rgba(255,255,255,.2)}
+.diagnostic-section .body{color:rgba(255,255,255,.62)}
