@@ -1727,3 +1727,10 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 }
 .about-overview-section .section-intro .en-display{color:rgba(255,255,255,.58);max-width:none}
 .principles-head .principles-en{color:var(--muted)}
+
+/* lock the culture panel height so tabs do not jump */
+.principle-panels{height:clamp(560px,27vw,700px)}
+.principle-panel{height:100%;min-height:0;align-items:center}
+.principle-figure{max-height:100%}
+@media (max-width:1100px){.principle-panels{height:560px}}
+@media (max-width:760px){.principle-panels{height:auto}}
