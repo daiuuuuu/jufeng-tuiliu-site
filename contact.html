@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261203bi">
+<link rel="stylesheet" href="assets/style.css?v=20261203bj">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="page-contact">
@@ -53,28 +53,27 @@
   </section>
 
   <section class="wrap contact-grid" id="diagnostic">
-    <form class="contact-form" id="diagnosticForm">
-      <h2>预约诊断</h2>
-      <p class="en-title en">BOOK A DIAGNOSTIC</p>
-      <div class="field"><label for="cCompany">公司名称 / COMPANY</label><input id="cCompany" type="text" autocomplete="organization" required></div>
-      <div class="field"><label for="cCity">所在城市 / CITY</label><input id="cCity" type="text" autocomplete="address-level2" required></div>
-      <div class="field"><label for="cRevenue">年产值 / ANNUAL REVENUE</label><input id="cRevenue" type="text" placeholder="选填 / optional"></div>
-      <div class="field"><label for="cSpend">现在每月投放金额 / MONTHLY MEDIA SPEND</label><input id="cSpend" type="text" placeholder="选填 / optional"></div>
-      <div class="field"><label for="cProblem">想解决什么问题 / WHAT NEEDS FIXING</label><textarea id="cProblem" placeholder="没线索 / 线索贵 / 接不住 / 到店少 / 想做创始人 IP / 想做 GEO"></textarea></div>
-      <div class="field"><label for="cName">联系人 / NAME</label><input id="cName" type="text" autocomplete="name" required></div>
-      <div class="field"><label for="cPhone">电话 / 微信 / PHONE</label><input id="cPhone" type="text" autocomplete="tel" required></div>
-      <label class="consent"><input type="checkbox" required> 我同意仅就本次诊断联系我。<span class="en">I agree to be contacted about this diagnostic only.</span></label>
-      <button class="btn-blue" type="submit"><span>提交预约<small>Send request</small></span></button>
-      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
-    </form>
+    <div class="contact-form qr-panel">
+      <p class="mono">WECHAT WORK / 客服企微</p>
+      <h2>扫码加客服企微</h2>
+      <p class="en-title en">SCAN TO ADD ON WECHAT WORK</p>
+      <div class="qr-row">
+        <div class="qr-slot" data-qr-slot="wecom">
+          <b>二维码接入中</b>
+          <small>WECHAT QR</small>
+        </div>
+        <div class="qr-copy">
+          <p>扫码后发城市和公司，客服直接对接。</p>
+          <p class="en">Scan, then send your city and company.</p>
+        </div>
+      </div>
+      <p class="qr-note">二维码接入后替换此占位。</p>
+    </div>
 
     <div class="contact-info">
       <h2>联系方式</h2>
       <dl>
         <div><dt>ADDRESS</dt><dd>苏州市姑苏区<br>总官堂路 333 号财富大厦 301 室</dd></div>
-        <div><dt>PHONE / WECHAT</dt><dd>【待补】</dd></div>
-        <div><dt>EMAIL</dt><dd>【待补】</dd></div>
-        <div><dt>HOURS</dt><dd>【待补】</dd></div>
         <div><dt>COVERAGE</dt><dd>总部苏州，服务全国 80+ 城市</dd></div>
       </dl>
       <div class="channels" style="grid-template-columns:1fr 1fr">
@@ -90,7 +89,7 @@
     <div class="wrap faq-grid">
       <div class="faq-intro"><p class="mono">FAQ / 预约</p><h2 class="section-title">先问清楚<br>再约</h2><span class="en-display">ASK FIRST, THEN BOOK</span></div>
       <div class="faq-list">
-        <div class="faq-item"><div class="faq-question">诊断收费吗？<span class="en">IS THE DIAGNOSTIC FREE?</span></div><div class="faq-answer">先约，具体【待确认】。<span class="en">Details to be confirmed.</span></div></div>
+        <div class="faq-item"><div class="faq-question">诊断收费吗？<span class="en">IS THE DIAGNOSTIC FREE?</span></div><div class="faq-answer">先约，具体看项目范围。<span class="en">Details to be confirmed.</span></div></div>
         <div class="faq-item"><div class="faq-question">多久联系？<span class="en">WHEN WILL YOU GET BACK?</span></div><div class="faq-answer">1 个工作日内。<span class="en">Within one business day.</span></div></div>
         <div class="faq-item"><div class="faq-question">需要准备什么？<span class="en">WHAT SHOULD I PREPARE?</span></div><div class="faq-answer">抖音账号、投放账户、私信承接情况、最近 30 天数据。<span class="en">Douyin account, ad account, DM handling and the last 30 days of data.</span></div></div>
         <div class="faq-item"><div class="faq-question">一定要见面吗？<span class="en">DO WE NEED TO MEET IN PERSON?</span></div><div class="faq-answer">先线上。需要到店或上门，再约。<span class="en">Start online. In-person can be arranged later.</span></div></div>
@@ -117,7 +116,7 @@
     <div class="footer-bottom"><span>© <span id="year">2026</span> 科奕特克网络科技（苏州）有限公司 / HUIFENG TUILIU</span><span>只做家装 / HOME RENOVATION ONLY</span></div>
   </div>
 </footer>
-<script src="assets/site.js?v=20261203bi"></script>
+<script src="assets/site.js?v=20261203bj"></script>
 </body>
 </html>
 

@@ -1299,3 +1299,24 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .why-brand{gap:clamp(18px,1.8vw,28px)}
 .why-brand img{width:clamp(68px,7vw,128px)}
 @media (max-width:760px){.why-brand img{width:58px}.why-brand{gap:14px}}
+
+/* QR placeholder panels, ready for real WeChat assets */
+.qr-panel{display:flex;flex-direction:column;justify-content:flex-start;min-height:420px}
+.qr-panel h2{font-size:clamp(34px,4.2vw,62px);line-height:1.02;letter-spacing:-.055em;margin-top:14px}
+.qr-panel .en-title{margin-top:10px}
+.qr-row{display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center;margin-top:30px}
+.qr-slot{
+  width:180px;height:180px;border:1px dashed #C4C9CF;border-radius:14px;
+  background:#F7F8F9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  text-align:center;color:#7F858B;
+}
+.qr-slot b{font-size:12px;font-weight:600;color:#5E646A}
+.qr-slot small{font-family:var(--mono);font-size:7px;letter-spacing:.08em;color:#A0A5AA}
+.qr-copy p{font-size:14px;line-height:1.75;color:var(--muted);max-width:300px}
+.qr-copy .en{display:block;font-family:var(--mono);font-size:8px;line-height:1.65;color:#9AA0A5;margin-top:10px}
+.qr-note{font-family:var(--mono);font-size:7px;line-height:1.7;color:#A0A5AA;margin-top:20px}
+@media (max-width:760px){
+  .qr-row{grid-template-columns:1fr;gap:18px}
+  .qr-slot{width:170px;height:170px}
+  .qr-panel{min-height:0}
+}
