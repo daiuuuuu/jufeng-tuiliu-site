@@ -1712,3 +1712,18 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   font-weight:400;
   margin-top:10px;
 }
+
+/* VI standard English line: regular Instrument Serif, muted, no blue, no italic */
+.about-overview-section .section-intro .en-display,
+.principles-head .principles-en{
+  font-family:var(--serif);
+  font-size:clamp(20px,2vw,28px);
+  line-height:1.18;
+  letter-spacing:-.02em;
+  font-weight:400;
+  font-style:normal;
+  text-transform:none;
+  margin-top:12px;
+}
+.about-overview-section .section-intro .en-display{color:rgba(255,255,255,.58);max-width:none}
+.principles-head .principles-en{color:var(--muted)}
