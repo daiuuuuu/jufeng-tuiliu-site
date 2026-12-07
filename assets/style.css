@@ -1674,3 +1674,16 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .principle-figure svg{overflow:visible}
 .principle-figure figcaption{border-top:0;margin-top:12px;padding-top:0;color:#A0A5AA}
 .principle-figure figcaption span{font-weight:400;color:#7E848A}
+
+/* artistic serif line under the culture title */
+.principles-head .principles-en{
+  font-family:var(--serif);
+  font-size:clamp(30px,3.2vw,54px);
+  line-height:1;
+  letter-spacing:-.035em;
+  color:var(--blue);
+  text-transform:none;
+  font-style:italic;
+  font-weight:400;
+  margin-top:10px;
+}
