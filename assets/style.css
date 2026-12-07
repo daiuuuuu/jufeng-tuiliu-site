@@ -1668,3 +1668,9 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 }
 
 .principles-head h2{font-size:clamp(48px,5.6vw,108px)}
+
+/* cleaner principle figures: no outer frame, finer chart language */
+.principle-figure{border:0;padding:0;background:transparent;margin-top:16px}
+.principle-figure svg{overflow:visible}
+.principle-figure figcaption{border-top:0;margin-top:12px;padding-top:0;color:#A0A5AA}
+.principle-figure figcaption span{font-weight:400;color:#7E848A}
