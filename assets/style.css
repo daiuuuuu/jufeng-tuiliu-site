@@ -1364,3 +1364,35 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 /* only the four core proof numbers */
 .why-stats{grid-template-columns:repeat(4,1fr)}
 @media (max-width:1100px){.why-stats{grid-template-columns:1fr 1fr}}
+
+/* why-us: statement header, full-width motion stage, brand signature bottom-right */
+.why-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(34px,5vw,90px);align-items:end;min-height:0}
+.why-title{font-size:clamp(58px,7.2vw,122px);line-height:.9;letter-spacing:-.075em;color:#fff;margin-top:clamp(24px,3vw,40px)}
+.why-head-copy{display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6px}
+.why-head-copy .why-lede{margin-top:0}
+.why-stage{
+  width:100%;min-height:clamp(300px,25vw,430px);height:clamp(300px,25vw,430px);
+  margin-top:clamp(34px,4vw,58px);border:1px solid rgba(255,255,255,.16);border-radius:18px;
+  position:relative;overflow:hidden;
+}
+.why-brand--stage{
+  position:absolute;right:clamp(22px,2.4vw,38px);bottom:clamp(18px,2vw,30px);
+  margin:0;z-index:2;gap:clamp(12px,1.4vw,20px);
+}
+.why-brand--stage img{width:clamp(48px,4.2vw,76px)}
+.why-brand--stage span{font-size:clamp(34px,3.4vw,60px);letter-spacing:-.07em}
+.why-stats{margin-top:clamp(34px,4vw,52px)}
+.why-grid{margin-top:clamp(46px,6vw,78px)}
+@media (max-width:1100px){
+  .why-head{grid-template-columns:1fr;align-items:start;gap:24px}
+  .why-head-copy{padding-bottom:0}
+  .why-title{font-size:clamp(54px,9vw,92px)}
+  .why-stage{height:300px;min-height:300px}
+}
+@media (max-width:760px){
+  .why-title{font-size:clamp(44px,12.5vw,68px)}
+  .why-stage{height:240px;min-height:240px;margin-top:28px}
+  .why-brand--stage{right:16px;bottom:14px}
+  .why-brand--stage img{width:40px}
+  .why-brand--stage span{font-size:30px}
+}
