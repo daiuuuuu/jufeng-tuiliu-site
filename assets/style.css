@@ -1482,3 +1482,15 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .why-brand--signature img{width:40px}
   .why-brand--signature span{font-size:26px}
 }
+
+/* FAQ on black */
+.faq-dark{background:var(--ink);color:#fff}
+.faq-dark .faq-intro p{color:rgba(255,255,255,.58)}
+.faq-dark .faq-intro .en-display{color:rgba(255,255,255,.42)}
+.faq-dark .mono{color:rgba(255,255,255,.48)}
+.faq-dark .faq-list{border-top-color:rgba(255,255,255,.42)}
+.faq-dark .faq-item{border-bottom-color:rgba(255,255,255,.16)}
+.faq-dark .faq-question{color:#fff}
+.faq-dark .faq-question .en{color:rgba(255,255,255,.40)}
+.faq-dark .faq-answer{color:rgba(255,255,255,.62)}
+.faq-dark .faq-answer .en{color:rgba(255,255,255,.38)}
