@@ -1666,3 +1666,5 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .principle-figure{padding:12px 12px 8px}
   .principles-en{font-size:7px}
 }
+
+.principles-head h2{font-size:clamp(48px,5.6vw,108px)}
