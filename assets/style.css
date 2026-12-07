@@ -1458,3 +1458,27 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .why-brand--signature img{width:40px}
   .why-brand--signature span{font-size:26px}
 }
+
+/* one full viewport on the actual display */
+.why-us{min-height:100svh}
+@media (max-width:1100px){.why-us{min-height:0}}
+
+/* scale the proof content for large displays */
+.why-title{font-size:clamp(56px,5.7vw,142px)}
+.why-stats strong{font-size:clamp(50px,4.5vw,88px)}
+.why-copy h3{font-size:clamp(32px,3vw,48px)}
+.why-list strong{font-size:15px}
+.why-brand--signature img{width:78px}
+.why-brand--signature span{font-size:46px}
+@media (max-width:1100px){
+  .why-title{font-size:clamp(52px,7.5vw,96px)}
+  .why-stats strong{font-size:clamp(46px,6vw,70px)}
+  .why-brand--signature img{width:52px}
+  .why-brand--signature span{font-size:34px}
+}
+@media (max-width:760px){
+  .why-title{font-size:clamp(44px,11.5vw,64px)}
+  .why-stats strong{font-size:50px}
+  .why-brand--signature img{width:40px}
+  .why-brand--signature span{font-size:26px}
+}
