@@ -1360,3 +1360,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .why-stats p{font-size:10px}
   .why-copy h3{font-size:32px}
 }
+
+/* only the four core proof numbers */
+.why-stats{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.why-stats{grid-template-columns:1fr 1fr}}
