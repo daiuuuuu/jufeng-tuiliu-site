@@ -1433,3 +1433,28 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .why-brand--signature img{width:36px}
   .why-brand--signature span{font-size:24px}
 }
+
+/* why-us fills a normal desktop viewport, capped at 1080px */
+.why-us{min-height:min(1080px,100svh);display:flex;align-items:stretch}
+.why-us .why-shell{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.why-title{font-size:clamp(50px,5.2vw,96px)}
+.why-stats strong{font-size:clamp(44px,3.9vw,64px)}
+.why-head-copy .why-lede{font-size:clamp(14px,1.1vw,17px)}
+.why-stats{margin-top:clamp(24px,3vw,36px)}
+.why-grid{margin-top:clamp(28px,3.4vw,42px)}
+.why-footer{margin-top:clamp(24px,3vw,36px)}
+@media (max-width:1100px){.why-us{min-height:0;display:block}.why-us .why-shell{display:block}}
+
+/* use the full-screen height with larger proof type */
+.why-title{font-size:clamp(54px,5.6vw,104px)}
+.why-stats strong{font-size:clamp(48px,4.2vw,70px)}
+.why-copy h3{font-size:clamp(30px,2.7vw,40px)}
+.why-list > div{padding:11px 0 12px}
+.why-list strong{font-size:14px}
+.why-brand--signature img{width:52px}
+.why-brand--signature span{font-size:34px}
+@media (max-width:760px){
+  .why-title{font-size:clamp(44px,11.5vw,62px)}
+  .why-brand--signature img{width:40px}
+  .why-brand--signature span{font-size:26px}
+}
