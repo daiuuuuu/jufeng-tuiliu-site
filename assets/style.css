@@ -1763,3 +1763,11 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .merchant-photo--filled::after{display:none}
 .merchant-photo--filled img{position:relative;z-index:0;width:100%;height:100%;object-fit:cover;display:block}
 .merchant-photo--filled small{z-index:2;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+
+/* static merchant card: portrait dominates, three lines of info only */
+.merchant-photo--filled::before,
+.merchant-photo--filled::after{display:none!important}
+.merchant-photo--filled img{position:relative;z-index:0;width:100%;height:100%;object-fit:cover;display:block}
+.merchant-body{padding:15px 17px 17px}
+.merchant-head h3{font-size:21px}
+.merchant-company{font-size:12px;line-height:1.55;color:var(--muted);margin-top:5px}
