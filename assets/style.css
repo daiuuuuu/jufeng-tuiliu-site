@@ -2013,3 +2013,5 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .svc-axis-node small{top:calc(50% + 16px)}
   .svc-axis::before{left:-20px;right:-20px}
 }
+
+.cap-strip a{font-size:clamp(10px,.86vw,12px);padding-left:clamp(9px,1vw,16px);padding-right:clamp(9px,1vw,16px)}
