@@ -1783,3 +1783,22 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .merchant-caption .merchant-head > span{font-size:8px;letter-spacing:.06em}
 .merchant-caption .merchant-company{margin-top:5px}
 @media (prefers-reduced-motion:reduce){.merchant-photo img{transition:none}.merchant-card:hover .merchant-photo img{transform:none}}
+
+/* merchant portraits: vertical scroller, 4 x 3 grid */
+.merchant-scroller{
+  height:clamp(760px,72vh,1060px);
+  overflow-y:auto;
+  overflow-x:hidden;
+  overscroll-behavior:contain;
+  scrollbar-gutter:stable;
+  padding-right:18px;
+  scroll-behavior:smooth;
+  scrollbar-width:thin;
+  scrollbar-color:#111 #E6E7E9;
+}
+.merchant-scroller::-webkit-scrollbar{width:5px}
+.merchant-scroller::-webkit-scrollbar-track{background:#E6E7E9;border-radius:99px}
+.merchant-scroller::-webkit-scrollbar-thumb{background:#111;border-radius:99px}
+.merchant-scroller::-webkit-scrollbar-thumb:hover{background:#1856B3}
+.merchant-scroller:focus-visible{outline:1px solid var(--blue);outline-offset:6px}
+@media (max-width:760px){.merchant-scroller{height:auto;overflow:visible;padding-right:0}}
