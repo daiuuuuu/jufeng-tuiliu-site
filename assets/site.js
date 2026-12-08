@@ -265,6 +265,7 @@
 
     merchantColumns.forEach((column) => {
       let mutating = false;
+      let settleTimer;
       layoutColumn(column, true);
       column.addEventListener('scroll', () => {
         if (mutating) return;
@@ -292,6 +293,17 @@
               mutating = false;
             });
           }
+
+          clearTimeout(settleTimer);
+          settleTimer = setTimeout(() => {
+            if (mutating || stacked.matches) return;
+            const active = activeCardOf(column);
+            if (!active) return;
+            const columnRect = column.getBoundingClientRect();
+            const activeRect = active.getBoundingClientRect();
+            const delta = (activeRect.top + activeRect.bottom) / 2 - (columnRect.top + columnRect.height / 2);
+            if (Math.abs(delta) > 3) centerCard(column, active, true);
+          }, 180);
         });
       }, { passive: true });
 

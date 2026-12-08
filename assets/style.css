@@ -1872,3 +1872,12 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 @media (max-width:760px){.merchant-column{transform:none}.merchant-columns{margin-top:0;margin-bottom:0}}
 
 .merchant-column{overflow-anchor:none}
+
+/* soft fade at the top and bottom of each column */
+.merchant-column{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 84px,#000 calc(100% - 84px),transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 84px,#000 calc(100% - 84px),transparent 100%);
+}
+@media (max-width:760px){
+  .merchant-column{-webkit-mask-image:none;mask-image:none}
+}
