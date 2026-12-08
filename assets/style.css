@@ -2187,3 +2187,45 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .contact-hero::after{width:400px;height:400px;right:-180px}
   .resources-hero::before{left:-180px;width:560px;height:560px}
 }
+
+/* oversized logo line art: larger than the viewport, cropped at the edges */
+.hero,.svc-hero,.contact-hero,.resources-hero{overflow:hidden}
+.hero::before{
+  left:auto;
+  right:-700px;
+  top:-900px;
+  width:2800px;
+  height:2800px;
+  opacity:.32;
+}
+.hero::after{display:none}
+.svc-hero::before{
+  right:-700px;
+  top:-1000px;
+  width:2600px;
+  height:2600px;
+  opacity:.30;
+}
+.contact-hero::before{
+  left:auto;
+  right:-500px;
+  top:-900px;
+  width:2700px;
+  height:2700px;
+  opacity:.28;
+}
+.contact-hero::after{display:none}
+.resources-hero::before{
+  left:auto;
+  right:-500px;
+  top:-900px;
+  width:2300px;
+  height:2300px;
+  opacity:.055;
+}
+@media (max-width:760px){
+  .hero::before{right:-420px;top:-520px;width:1700px;height:1700px}
+  .svc-hero::before{right:-420px;top:-520px;width:1600px;height:1600px}
+  .contact-hero::before{right:-420px;top:-520px;width:1650px;height:1650px}
+  .resources-hero::before{right:-420px;top:-520px;width:1450px;height:1450px}
+}
