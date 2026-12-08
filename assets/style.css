@@ -1977,3 +1977,10 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .svc-axis{padding-top:10px}
   .svc-axis-node strong{font-size:14px}
 }
+
+/* service axis full width; line reaches both edges */
+.svc-axis-section .wrap{width:100%;max-width:none;padding-left:30px;padding-right:30px}
+.svc-axis{grid-template-columns:repeat(7,minmax(0,1fr));margin-top:clamp(24px,3vw,42px)}
+.svc-axis::before{left:0;right:0}
+@media (max-width:1100px){.svc-axis-section .wrap{padding-left:24px;padding-right:24px}.svc-axis{grid-template-columns:repeat(7,150px)}.svc-axis::before{left:75px;right:75px}}
+@media (max-width:760px){.svc-axis-section .wrap{padding-left:20px;padding-right:20px}}
