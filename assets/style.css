@@ -2090,7 +2090,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   height:1100px;
   border:0;
   border-radius:0;
-  background:url("logo-lines.svg?v=20261203ef") center/contain no-repeat;
+  background:url("logo-lines.svg?v=20261203eg") center/contain no-repeat;
   opacity:.5;
   filter:invert(1);
   pointer-events:none;
@@ -2104,7 +2104,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   right:-220px;
   width:720px;
   height:720px;
-  background:url("logo-lines.svg?v=20261203ef") center/contain no-repeat;
+  background:url("logo-lines.svg?v=20261203eg") center/contain no-repeat;
   opacity:.26;
   filter:invert(1);
   pointer-events:none;
@@ -2118,7 +2118,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   height:1040px;
   border:0;
   border-radius:0;
-  background:url("logo-lines.svg?v=20261203ef") center/contain no-repeat;
+  background:url("logo-lines.svg?v=20261203eg") center/contain no-repeat;
   opacity:.5;
   filter:invert(1);
   pointer-events:none;
@@ -2132,7 +2132,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   top:-220px;
   width:1080px;
   height:1080px;
-  background:url("logo-lines.svg?v=20261203ef") center/contain no-repeat;
+  background:url("logo-lines.svg?v=20261203eg") center/contain no-repeat;
   opacity:.42;
   filter:invert(1);
   pointer-events:none;
@@ -2145,7 +2145,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   bottom:-260px;
   width:700px;
   height:700px;
-  background:url("logo-lines.svg?v=20261203ef") center/contain no-repeat;
+  background:url("logo-lines.svg?v=20261203eg") center/contain no-repeat;
   opacity:.24;
   filter:invert(1);
   pointer-events:none;
@@ -2160,7 +2160,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   top:-190px;
   width:940px;
   height:940px;
-  background:url("logo-lines.svg?v=20261203ef") center/contain no-repeat;
+  background:url("logo-lines.svg?v=20261203eg") center/contain no-repeat;
   opacity:.075;
   pointer-events:none;
   z-index:2;
@@ -2297,3 +2297,6 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 
 /* halve the logo outline and center ring stroke again */
 .hero-logo-dot{border-width:.65px}
+
+/* ultra-thin logo line test */
+.hero-logo-dot{border-width:.35px}
