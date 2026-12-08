@@ -159,6 +159,8 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let resizeTimer;
 
+    const activeCardOf = (column) => column.querySelector('.merchant-card.is-center');
+
     const setActiveCard = (column) => {
       const cards = Array.from(column.querySelectorAll('.merchant-card'));
       if (!cards.length) return;
@@ -189,30 +191,94 @@
       column.scrollTo({ top: Math.max(0, top), behavior: smooth && !reducedMotion.matches ? 'smooth' : 'auto' });
     };
 
+    const buildLoop = (column) => {
+      if (column.dataset.loopBuilt === 'true') return;
+      const originals = Array.from(column.querySelectorAll('.merchant-card'));
+      if (!originals.length) return;
+      const cloneSet = originals.map((card) => {
+        const clone = card.cloneNode(true);
+        clone.dataset.loopClone = 'true';
+        clone.setAttribute('aria-hidden', 'true');
+        return clone;
+      });
+      for (let s = 0; s < 2; s += 1) {
+        cloneSet.forEach((clone) => column.appendChild(clone.cloneNode(true)));
+      }
+      column.dataset.loopBuilt = 'true';
+    };
+
     const layoutColumn = (column, initial = false) => {
+      buildLoop(column);
       const cards = Array.from(column.querySelectorAll('.merchant-card'));
       if (!cards.length) return;
       if (stacked.matches) {
         column.style.removeProperty('--col-pad');
+        column.scrollTop = 0;
         cards.forEach((card) => card.classList.remove('is-center'));
         return;
       }
-      const current = cards.find((card) => card.classList.contains('is-center'));
+      const originalCount = cards.length / 3;
       const cardHeight = cards[0].getBoundingClientRect().height;
+      const gap = parseFloat(getComputedStyle(cards[1] || cards[0]).marginTop) || 18;
+      const step = cardHeight + gap;
+      const setSize = step * originalCount;
       const pad = Math.max(0, (column.clientHeight - cardHeight) / 2);
       column.style.setProperty('--col-pad', `${pad}px`);
+      column.style.setProperty('--loop-step', `${step}px`);
+
       requestAnimationFrame(() => {
-        if (initial) centerCard(column, cards[1] || cards[0], false);
-        else if (current) centerCard(column, current, false);
+        if (initial || !column.dataset.loopReady) {
+          const target = cards[originalCount + Math.floor(originalCount / 2)] || cards[0];
+          centerCard(column, target, false);
+          column.dataset.loopReady = 'true';
+        } else {
+          const current = activeCardOf(column);
+          if (current) centerCard(column, current, false);
+        }
         setActiveCard(column);
       });
     };
 
+    const keepLooping = (column) => {
+      const cards = Array.from(column.querySelectorAll('.merchant-card'));
+      if (cards.length < 3 || stacked.matches) return;
+      const originalCount = cards.length / 3;
+      const cardHeight = cards[0].getBoundingClientRect().height;
+      const gap = parseFloat(getComputedStyle(cards[1] || cards[0]).marginTop) || 18;
+      const setSize = (cardHeight + gap) * originalCount;
+      const active = activeCardOf(column);
+      if (!active) return;
+      const index = cards.indexOf(active);
+      if (index < originalCount) column.scrollTop += setSize;
+      else if (index >= originalCount * 2) column.scrollTop -= setSize;
+    };
+
     merchantColumns.forEach((column) => {
+      let resetting = false;
       layoutColumn(column, true);
-      column.addEventListener('scroll', () => requestAnimationFrame(() => setActiveCard(column)), { passive: true });
+      column.addEventListener('scroll', () => {
+        if (resetting) return;
+        requestAnimationFrame(() => {
+          setActiveCard(column);
+          if (stacked.matches) return;
+          const cards = Array.from(column.querySelectorAll('.merchant-card'));
+          const active = activeCardOf(column);
+          if (!active || !cards.length) return;
+          const originalCount = cards.length / 3;
+          const index = cards.indexOf(active);
+          if (index < originalCount || index >= originalCount * 2) {
+            resetting = true;
+            keepLooping(column);
+            requestAnimationFrame(() => {
+              setActiveCard(column);
+              resetting = false;
+            });
+          }
+        });
+      }, { passive: true });
+
       Array.from(column.querySelectorAll('.merchant-card')).forEach((card) => {
-        card.tabIndex = 0;
+        card.tabIndex = card.dataset.loopClone === 'true' ? -1 : 0;
         card.addEventListener('click', (event) => {
           if (event.target.closest('a,button')) return;
           centerCard(column, card, true);
@@ -227,7 +293,7 @@
 
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => merchantColumns.forEach((column) => layoutColumn(column, false)), 160);
+      resizeTimer = setTimeout(() => merchantColumns.forEach((column) => layoutColumn(column, false)), 180);
     }, { passive: true });
   }
 

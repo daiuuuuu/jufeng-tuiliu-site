@@ -1847,3 +1847,5 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .merchant-column .merchant-card.is-center{filter:none;opacity:1;transform:none}
 .merchant-column .merchant-card.is-center .merchant-photo{box-shadow:0 20px 44px rgba(11,11,12,.13)}
 .merchant-column .merchant-card{cursor:pointer}
+
+@media (max-width:760px){.merchant-card[data-loop-clone="true"]{display:none}}
