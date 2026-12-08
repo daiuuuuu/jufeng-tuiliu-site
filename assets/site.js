@@ -327,6 +327,15 @@
     }, { passive: true });
   }
 
+  document.querySelectorAll('.hero, .svc-hero, .contact-hero, .resources-hero').forEach((hero) => {
+    if (!hero.querySelector('.hero-logo-dot')) {
+      const dot = document.createElement('span');
+      dot.className = 'hero-logo-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      hero.insertBefore(dot, hero.firstChild);
+    }
+  });
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();

@@ -2229,3 +2229,52 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .contact-hero::before{right:-420px;top:-520px;width:1650px;height:1650px}
   .resources-hero::before{right:-420px;top:-520px;width:1450px;height:1450px}
 }
+
+/* giant, thinner logo line art with composed center-dot positions */
+.hero::before,.svc-hero::before,.contact-hero::before,.resources-hero::before{width:150vw;height:150vw;background-size:contain}
+.hero::before{left:5vw;right:auto;top:-45vw;opacity:.38}
+.svc-hero::before{left:7vw;right:auto;top:-33vw;opacity:.36}
+.contact-hero::before{left:3vw;right:auto;top:-51vw;opacity:.34}
+.resources-hero::before{left:0;right:auto;top:-45vw;width:140vw;height:140vw;opacity:.06}
+@media (max-width:760px){
+  .hero::before{left:5vw;right:auto;top:-45vw;width:150vw;height:150vw}
+  .svc-hero::before{left:5vw;right:auto;top:-38vw;width:150vw;height:150vw}
+  .contact-hero::before{left:2vw;right:auto;top:-50vw;width:150vw;height:150vw}
+  .resources-hero::before{left:0;right:auto;top:-46vw;width:145vw;height:145vw}
+}
+
+/* place the logo center-dot in the upper-right negative space */
+.hero::before{top:-57vw}
+.svc-hero::before{top:-57vw}
+.contact-hero::before{top:-57vw}
+.resources-hero::before{top:-48vw}
+@media (max-width:760px){.hero::before,.svc-hero::before,.contact-hero::before{top:-48vw}}
+
+/* composed center dot for the oversized logo line art */
+.hero{--logo-cx:80vw;--logo-cy:26vw}
+.page-about .hero{--logo-cx:78vw;--logo-cy:32vw}
+.page-work .hero{--logo-cx:82vw;--logo-cy:28vw}
+.svc-hero{--logo-cx:82vw;--logo-cy:24vw}
+.contact-hero{--logo-cx:78vw;--logo-cy:24vw}
+.resources-hero{--logo-cx:70vw;--logo-cy:22vw}
+.hero-logo-dot{
+  position:absolute;
+  left:var(--logo-cx,80vw);
+  top:var(--logo-cy,26vw);
+  width:clamp(64px,5.4vw,104px);
+  height:clamp(64px,5.4vw,104px);
+  border:1px solid rgba(255,255,255,.4);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  z-index:1;
+}
+.resources-hero .hero-logo-dot{border-color:rgba(11,11,12,.18);z-index:2}
+.hero::before{left:calc(var(--logo-cx) - 75vw);right:auto;top:calc(var(--logo-cy) - 75vw)}
+.svc-hero::before{left:calc(var(--logo-cx) - 75vw);right:auto;top:calc(var(--logo-cy) - 75vw)}
+.contact-hero::before{left:calc(var(--logo-cx) - 75vw);right:auto;top:calc(var(--logo-cy) - 75vw)}
+.resources-hero::before{left:calc(var(--logo-cx) - 70vw);right:auto;top:calc(var(--logo-cy) - 70vw)}
+@media (max-width:760px){
+  .hero,.svc-hero,.contact-hero,.resources-hero{--logo-cx:74vw;--logo-cy:22vw}
+  .hero-logo-dot{width:56px;height:56px}
+}
