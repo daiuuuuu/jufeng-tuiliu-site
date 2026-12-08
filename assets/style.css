@@ -2282,3 +2282,15 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 /* make the composed center ring easier to read */
 .hero-logo-dot{width:clamp(80px,6.2vw,150px);height:clamp(80px,6.2vw,150px);border-width:1.2px;border-color:rgba(255,255,255,.5)}
 .resources-hero .hero-logo-dot{border-color:rgba(11,11,12,.22)}
+
+/* center dot follows the logo proportion: 116 / 800 of the artwork width */
+.hero-logo-dot{
+  width:21.75vw;
+  height:21.75vw;
+  border-width:1.2px;
+}
+.resources-hero .hero-logo-dot{width:20.3vw;height:20.3vw}
+@media (max-width:760px){
+  .hero-logo-dot{width:21.75vw;height:21.75vw}
+  .resources-hero .hero-logo-dot{width:20.3vw;height:20.3vw}
+}
