@@ -1849,3 +1849,26 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .merchant-column .merchant-card{cursor:pointer}
 
 @media (max-width:760px){.merchant-card[data-loop-clone="true"]{display:none}}
+
+/* stagger active cards and hide column scrollbars */
+.merchant-column{--active-offset:0px;scroll-snap-type:none;padding-right:0;scrollbar-width:none;-ms-overflow-style:none}
+.merchant-column::-webkit-scrollbar{display:none;width:0;height:0}
+.merchant-column:nth-child(1){--active-offset:-92px}
+.merchant-column:nth-child(2){--active-offset:48px}
+.merchant-column:nth-child(3){--active-offset:-48px}
+.merchant-column:nth-child(4){--active-offset:92px}
+.merchant-column::before{height:var(--col-pad-top,0px)}
+.merchant-column::after{height:var(--col-pad-bottom,0px)}
+.merchant-column .merchant-card{scroll-snap-align:none}
+@media (max-width:760px){.merchant-column{--active-offset:0px}}
+
+/* visual stagger only; scroll mechanics stay centered */
+.merchant-column{--active-offset:0px;transform:translateY(0);will-change:transform}
+.merchant-column:nth-child(1){transform:translateY(-64px)}
+.merchant-column:nth-child(2){transform:translateY(32px)}
+.merchant-column:nth-child(3){transform:translateY(-32px)}
+.merchant-column:nth-child(4){transform:translateY(64px)}
+.merchant-columns{margin-top:clamp(76px,7vw,108px);margin-bottom:80px}
+@media (max-width:760px){.merchant-column{transform:none}.merchant-columns{margin-top:0;margin-bottom:0}}
+
+.merchant-column{overflow-anchor:none}
