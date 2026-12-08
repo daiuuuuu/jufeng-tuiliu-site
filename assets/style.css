@@ -1899,3 +1899,20 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .metric-item h3{font-size:clamp(32px,3vw,46px);margin-top:18px}
 .metric-item p{margin-top:9px}
 @media (max-width:760px){.metric-item > span{font-size:46px}.metric-item h3{font-size:30px;margin-top:13px}}
+
+/* resources: open report and glossary layouts, no boxes */
+.report-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3.6vw,58px);margin-top:clamp(30px,3.6vw,48px)}
+.report-item{min-width:0}
+.report-num{display:block;font-family:var(--cond);font-size:clamp(44px,3.5vw,62px);line-height:.8;font-weight:600;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px #D4D9DD}
+.report-item h3{font-size:clamp(21px,1.8vw,27px);line-height:1.15;letter-spacing:-.04em;margin-top:18px}
+.report-item > p:not(.card-en){font-size:12px;line-height:1.75;color:var(--muted);margin-top:12px;max-width:280px}
+.report-item .card-en{font-family:var(--mono);font-size:7px;line-height:1.65;color:#A0A5AA;margin-top:10px;max-width:280px}
+.glossary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,4vw,64px);margin-top:clamp(30px,3.6vw,48px)}
+.glossary-item{min-width:0}
+.glossary-item > span{font-family:var(--mono);font-size:8px;letter-spacing:.06em;color:var(--blue)}
+.glossary-item h3{font-size:clamp(20px,1.8vw,26px);line-height:1.2;letter-spacing:-.04em;margin-top:12px}
+.glossary-item > .en{font-family:var(--mono);font-size:7px;letter-spacing:.06em;color:#9AA0A5;margin-top:7px}
+.glossary-item > p:not(.en):not(.card-en){font-size:12px;line-height:1.75;color:var(--muted);margin-top:12px;max-width:320px}
+.glossary-item .card-en{font-family:var(--mono);font-size:7px;line-height:1.65;color:#A0A5AA;margin-top:8px;max-width:320px}
+@media (max-width:1100px){.report-grid{grid-template-columns:1fr 1fr;gap:38px}.glossary-grid{grid-template-columns:1fr 1fr;gap:38px}}
+@media (max-width:760px){.report-grid,.glossary-grid{grid-template-columns:1fr;gap:30px}.report-num{font-size:46px}.report-item h3,.glossary-item h3{font-size:22px}}
