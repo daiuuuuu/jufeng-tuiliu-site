@@ -2090,7 +2090,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   height:1100px;
   border:0;
   border-radius:0;
-  background:url("logo-lines.svg") center/contain no-repeat;
+  background:url("logo-lines.svg?v=20261203ed") center/contain no-repeat;
   opacity:.5;
   filter:invert(1);
   pointer-events:none;
@@ -2104,7 +2104,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   right:-220px;
   width:720px;
   height:720px;
-  background:url("logo-lines.svg") center/contain no-repeat;
+  background:url("logo-lines.svg?v=20261203ed") center/contain no-repeat;
   opacity:.26;
   filter:invert(1);
   pointer-events:none;
@@ -2118,7 +2118,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   height:1040px;
   border:0;
   border-radius:0;
-  background:url("logo-lines.svg") center/contain no-repeat;
+  background:url("logo-lines.svg?v=20261203ed") center/contain no-repeat;
   opacity:.5;
   filter:invert(1);
   pointer-events:none;
@@ -2132,7 +2132,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   top:-220px;
   width:1080px;
   height:1080px;
-  background:url("logo-lines.svg") center/contain no-repeat;
+  background:url("logo-lines.svg?v=20261203ed") center/contain no-repeat;
   opacity:.42;
   filter:invert(1);
   pointer-events:none;
@@ -2145,7 +2145,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   bottom:-260px;
   width:700px;
   height:700px;
-  background:url("logo-lines.svg") center/contain no-repeat;
+  background:url("logo-lines.svg?v=20261203ed") center/contain no-repeat;
   opacity:.24;
   filter:invert(1);
   pointer-events:none;
@@ -2160,7 +2160,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   top:-190px;
   width:940px;
   height:940px;
-  background:url("logo-lines.svg") center/contain no-repeat;
+  background:url("logo-lines.svg?v=20261203ed") center/contain no-repeat;
   opacity:.075;
   pointer-events:none;
   z-index:2;
@@ -2278,3 +2278,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .hero,.svc-hero,.contact-hero,.resources-hero{--logo-cx:74vw;--logo-cy:22vw}
   .hero-logo-dot{width:56px;height:56px}
 }
+
+/* make the composed center ring easier to read */
+.hero-logo-dot{width:clamp(80px,6.2vw,150px);height:clamp(80px,6.2vw,150px);border-width:1.2px;border-color:rgba(255,255,255,.5)}
+.resources-hero .hero-logo-dot{border-color:rgba(11,11,12,.22)}
