@@ -217,8 +217,9 @@
         cards.forEach((card) => card.classList.remove('is-center'));
         return;
       }
-      const originalCount = cards.length / 3;
-      const cardHeight = cards[0].getBoundingClientRect().height;
+      const originals = cards.filter((card) => card.dataset.loopClone !== 'true');
+      const originalCount = originals.length;
+      const cardHeight = originals[0].getBoundingClientRect().height;
       const gap = parseFloat(getComputedStyle(cards[1] || cards[0]).marginTop) || 18;
       const step = cardHeight + gap;
       const setSize = step * originalCount;
@@ -228,7 +229,7 @@
 
       requestAnimationFrame(() => {
         if (initial || !column.dataset.loopReady) {
-          const target = cards[originalCount + Math.floor(originalCount / 2)] || cards[0];
+          const target = cards[originalCount] || cards[0];
           centerCard(column, target, false);
           column.dataset.loopReady = 'true';
         } else {
@@ -239,18 +240,23 @@
       });
     };
 
-    const keepLooping = (column) => {
+    const originalCards = (column) => Array.from(column.querySelectorAll('.merchant-card')).filter((card) => card.dataset.loopClone !== 'true').slice(0, 3);
+
+    const cloneSet = (column) => originalCards(column).map((card) => {
+      const clone = card.cloneNode(true);
+      clone.classList.remove('is-center');
+      clone.dataset.loopClone = 'true';
+      clone.setAttribute('aria-hidden', 'true');
+      clone.tabIndex = -1;
+      return clone;
+    });
+
+    const setMetrics = (column) => {
       const cards = Array.from(column.querySelectorAll('.merchant-card'));
-      if (cards.length < 3 || stacked.matches) return;
-      const originalCount = cards.length / 3;
-      const cardHeight = cards[0].getBoundingClientRect().height;
+      const originals = originalCards(column);
+      const cardHeight = originals[0].getBoundingClientRect().height;
       const gap = parseFloat(getComputedStyle(cards[1] || cards[0]).marginTop) || 18;
-      const setSize = (cardHeight + gap) * originalCount;
-      const active = activeCardOf(column);
-      if (!active) return;
-      const index = cards.indexOf(active);
-      if (index < originalCount) column.scrollTop += setSize;
-      else if (index >= originalCount * 2) column.scrollTop -= setSize;
+      return { cards, originals, step: cardHeight + gap, setSize: (cardHeight + gap) * originals.length };
     };
 
     merchantColumns.forEach((column) => {
@@ -261,18 +267,22 @@
         requestAnimationFrame(() => {
           setActiveCard(column);
           if (stacked.matches) return;
-          const cards = Array.from(column.querySelectorAll('.merchant-card'));
+          const metrics = setMetrics(column);
           const active = activeCardOf(column);
-          if (!active || !cards.length) return;
-          const originalCount = cards.length / 3;
-          const index = cards.indexOf(active);
-          if (index < originalCount || index >= originalCount * 2) {
+          if (!active) return;
+          const index = metrics.cards.indexOf(active);
+          if (index < metrics.originals.length) {
             resetting = true;
-            keepLooping(column);
+            const clones = cloneSet(column);
+            const first = column.querySelector('.merchant-card');
+            clones.forEach((clone) => column.insertBefore(clone, first));
+            column.scrollTop += metrics.setSize;
             requestAnimationFrame(() => {
               setActiveCard(column);
               resetting = false;
             });
+          } else if (index >= metrics.cards.length - metrics.originals.length) {
+            cloneSet(column).forEach((clone) => column.appendChild(clone));
           }
         });
       }, { passive: true });
