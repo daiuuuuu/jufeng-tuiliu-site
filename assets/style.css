@@ -2015,3 +2015,27 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 }
 
 .cap-strip a{font-size:clamp(10px,.86vw,12px);padding-left:clamp(9px,1vw,16px);padding-right:clamp(9px,1vw,16px)}
+
+/* simplified contact page: two QR codes + phone */
+.contact-simple{min-height:calc(100svh - 76px);background:#fff;padding-top:clamp(150px,18vh,220px);padding-bottom:clamp(70px,8vw,110px)}
+.contact-simple-head{max-width:1200px}
+.contact-simple-head .mono{color:var(--blue)}
+.contact-simple h1{font-size:clamp(64px,7vw,128px);line-height:.9;letter-spacing:-.07em;margin-top:22px}
+.contact-simple-en{font-family:var(--serif);font-size:clamp(22px,2vw,32px);color:var(--muted);margin-top:16px}
+.contact-simple-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:clamp(26px,4vw,70px);margin-top:clamp(56px,7vw,96px);align-items:end}
+.contact-channel{display:flex;flex-direction:column;gap:16px;max-width:300px}
+.contact-qr{width:100%;aspect-ratio:1/1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px dashed #C8CDD2;background:#F4F5F6;border-radius:0;text-align:center;padding:20px}
+.contact-qr b{font-size:12px;font-weight:500;color:#6F757B}
+.contact-qr small{font-family:var(--mono);font-size:6px;letter-spacing:.05em;color:#A0A5AA}
+.contact-channel h2{font-size:clamp(24px,2vw,32px);line-height:1;letter-spacing:-.04em;font-weight:600}
+.contact-channel--phone{max-width:none;min-height:300px;justify-content:flex-end;gap:14px}
+.contact-channel--phone .mono{color:var(--blue)}
+.contact-phone{font-family:var(--cond);font-size:clamp(36px,3.4vw,58px);line-height:1;letter-spacing:-.04em;color:var(--ink)}
+.contact-phone-note{font-family:var(--mono);font-size:7px;letter-spacing:.06em;color:#A0A5AA}
+@media (max-width:760px){
+  .contact-simple{padding-top:120px}
+  .contact-simple-grid{grid-template-columns:1fr 1fr;row-gap:42px;align-items:start}
+  .contact-channel{max-width:none}
+  .contact-channel--phone{grid-column:1/-1;min-height:0;padding-top:12px}
+  .contact-phone{font-size:44px}
+}
