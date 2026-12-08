@@ -2039,3 +2039,16 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .contact-channel--phone{grid-column:1/-1;min-height:0;padding-top:12px}
   .contact-phone{font-size:44px}
 }
+
+/* contact page: restored editorial layout, three QR entries + phone */
+.contact-hero{min-height:70svh;display:flex;align-items:center;padding-top:150px;padding-bottom:90px}
+.contact-grid--channels{grid-template-columns:1.25fr .75fr;align-items:start}
+.qr-triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:28px}
+.qr-item .qr-slot{width:100%;height:auto;aspect-ratio:1/1;min-height:0;border-radius:14px;padding:12px}
+.qr-item h3{font-size:clamp(16px,1.3vw,21px);line-height:1.2;letter-spacing:-.03em;margin-top:14px}
+.qr-item > p{font-family:var(--mono);font-size:6px;letter-spacing:.05em;color:#9AA0A5;margin-top:6px}
+.contact-info--phone{padding-top:4px}
+.contact-phone-lg{font-family:var(--cond);font-size:clamp(40px,4.4vw,76px);line-height:.95;letter-spacing:-.05em;margin-top:24px;color:var(--ink)}
+.contact-phone-note{font-family:var(--mono);font-size:7px;letter-spacing:.06em;color:#9AA0A5;margin-top:10px}
+@media (max-width:1100px){.contact-grid--channels{grid-template-columns:1fr}.contact-info--phone{margin-top:10px}}
+@media (max-width:760px){.contact-hero{min-height:60svh;padding-top:120px}.qr-triple{grid-template-columns:1fr 1fr}.qr-item:last-child{grid-column:1/-1;max-width:50%}.contact-info--phone{margin-top:20px}}
