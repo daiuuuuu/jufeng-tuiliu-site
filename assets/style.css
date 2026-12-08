@@ -2052,3 +2052,30 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .contact-phone-note{font-family:var(--mono);font-size:7px;letter-spacing:.06em;color:#9AA0A5;margin-top:10px}
 @media (max-width:1100px){.contact-grid--channels{grid-template-columns:1fr}.contact-info--phone{margin-top:10px}}
 @media (max-width:760px){.contact-hero{min-height:60svh;padding-top:120px}.qr-triple{grid-template-columns:1fr 1fr}.qr-item:last-child{grid-column:1/-1;max-width:50%}.contact-info--phone{margin-top:20px}}
+
+/* contact: QR codes directly on the blue hero */
+.contact-hero--qr{min-height:100svh;display:flex;align-items:stretch;padding-top:140px;padding-bottom:clamp(52px,6vw,86px)}
+.contact-hero--qr .wrap{width:100%;display:flex;flex-direction:column;justify-content:space-between;gap:clamp(54px,7vw,110px)}
+.contact-hero-copy{max-width:1000px}
+.contact-qr-row{display:grid;grid-template-columns:repeat(3,minmax(150px,215px)) minmax(230px,1fr);gap:clamp(18px,2.6vw,44px);align-items:end}
+.contact-qr-item .qr-slot{width:100%;height:auto;aspect-ratio:1/1;min-height:0;border:0;border-radius:8px;background:#fff;padding:12px;color:#111}
+.contact-qr-item .qr-slot b{font-size:11px;color:#5D6368}
+.contact-qr-item .qr-slot small{font-size:6px;color:#9AA0A5}
+.contact-qr-item h2{color:#fff;font-size:clamp(18px,1.45vw,24px);line-height:1.1;letter-spacing:-.03em;margin-top:13px}
+.contact-qr-item > p{font-family:var(--mono);font-size:6px;letter-spacing:.05em;color:rgba(255,255,255,.48);margin-top:6px}
+.contact-phone-block{padding-bottom:4px}
+.contact-phone-block .mono{color:rgba(255,255,255,.55)}
+.contact-phone-lg{font-family:var(--cond);font-size:clamp(38px,4vw,68px);line-height:.9;letter-spacing:-.05em;color:#fff;margin-top:18px}
+.contact-phone-note{font-family:var(--mono);font-size:7px;letter-spacing:.06em;color:rgba(255,255,255,.4);margin-top:10px}
+@media (max-width:1100px){
+  .contact-hero--qr{min-height:auto}
+  .contact-qr-row{grid-template-columns:repeat(3,1fr);gap:22px}
+  .contact-phone-block{grid-column:1/-1;margin-top:10px}
+}
+@media (max-width:760px){
+  .contact-hero--qr{padding-top:120px}
+  .contact-qr-row{grid-template-columns:1fr 1fr;gap:24px 18px}
+  .contact-qr-item:nth-child(3){grid-column:1/-1;max-width:50%}
+  .contact-phone-block{grid-column:1/-1}
+  .contact-phone-lg{font-size:44px}
+}
