@@ -153,6 +153,84 @@
     activatePrinciple(0);
   }
 
+  const merchantColumns = Array.from(document.querySelectorAll('.merchant-column'));
+  if (merchantColumns.length) {
+    const stacked = window.matchMedia('(max-width: 760px)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let resizeTimer;
+
+    const setActiveCard = (column) => {
+      const cards = Array.from(column.querySelectorAll('.merchant-card'));
+      if (!cards.length) return;
+      if (stacked.matches) {
+        cards.forEach((card) => card.classList.remove('is-center'));
+        return;
+      }
+      const box = column.getBoundingClientRect();
+      const middle = box.top + box.height / 2;
+      let active = cards[0];
+      let distance = Infinity;
+      cards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        const delta = Math.abs((rect.top + rect.bottom) / 2 - middle);
+        if (delta < distance) {
+          distance = delta;
+          active = card;
+        }
+      });
+      cards.forEach((card) => card.classList.toggle('is-center', card === active));
+    };
+
+    const centerCard = (column, card, smooth = true) => {
+      if (!card) return;
+      const columnRect = column.getBoundingClientRect();
+      const cardRect = card.getBoundingClientRect();
+      const top = column.scrollTop + (cardRect.top - columnRect.top) - (column.clientHeight - cardRect.height) / 2;
+      column.scrollTo({ top: Math.max(0, top), behavior: smooth && !reducedMotion.matches ? 'smooth' : 'auto' });
+    };
+
+    const layoutColumn = (column, initial = false) => {
+      const cards = Array.from(column.querySelectorAll('.merchant-card'));
+      if (!cards.length) return;
+      if (stacked.matches) {
+        column.style.removeProperty('--col-pad');
+        cards.forEach((card) => card.classList.remove('is-center'));
+        return;
+      }
+      const current = cards.find((card) => card.classList.contains('is-center'));
+      const cardHeight = cards[0].getBoundingClientRect().height;
+      const pad = Math.max(0, (column.clientHeight - cardHeight) / 2);
+      column.style.setProperty('--col-pad', `${pad}px`);
+      requestAnimationFrame(() => {
+        if (initial) centerCard(column, cards[1] || cards[0], false);
+        else if (current) centerCard(column, current, false);
+        setActiveCard(column);
+      });
+    };
+
+    merchantColumns.forEach((column) => {
+      layoutColumn(column, true);
+      column.addEventListener('scroll', () => requestAnimationFrame(() => setActiveCard(column)), { passive: true });
+      Array.from(column.querySelectorAll('.merchant-card')).forEach((card) => {
+        card.tabIndex = 0;
+        card.addEventListener('click', (event) => {
+          if (event.target.closest('a,button')) return;
+          centerCard(column, card, true);
+        });
+        card.addEventListener('keydown', (event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          centerCard(column, card, true);
+        });
+      });
+    });
+
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => merchantColumns.forEach((column) => layoutColumn(column, false)), 160);
+    }, { passive: true });
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
