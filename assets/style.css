@@ -1989,3 +1989,27 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .svc-axis::before{left:-30px;right:-30px}
 @media (max-width:1100px){.svc-axis::before{left:-24px;right:-24px}}
 @media (max-width:760px){.svc-axis::before{left:-20px;right:-20px}}
+
+/* service axis: Chinese above the line, dot on the line, English below */
+.svc-axis{height:148px;padding:0;margin-top:clamp(24px,3vw,42px)}
+.svc-axis::before{top:50%;left:-30px;right:-30px;height:1px;background:#D6DADE}
+.svc-axis-node{display:block;height:148px;padding:0 10px;min-height:0;text-align:center}
+.svc-axis-node .axis-index{display:none}
+.svc-axis-node strong{position:absolute;left:0;right:0;bottom:calc(50% + 19px);margin:0;font-size:clamp(14px,1.15vw,17px);line-height:1.2;letter-spacing:-.02em;color:var(--ink);font-weight:600}
+.svc-axis-node small{position:absolute;left:0;right:0;top:calc(50% + 19px);margin:0;font-family:var(--mono);font-size:6px;line-height:1.4;letter-spacing:.04em;color:#9AA0A5}
+.svc-axis-node .axis-dot{top:50%;left:50%;width:14px;height:14px;transform:translate(-50%,-50%);border:1.5px solid #A8ADB2;background:#fff;box-shadow:0 0 0 4px #F7F8F9}
+.svc-axis-node:hover .axis-dot,.svc-axis-node.is-current .axis-dot{background:var(--blue);border-color:var(--blue);box-shadow:0 0 0 5px rgba(24,86,179,.13)}
+.svc-axis-node.is-current small{color:var(--blue)}
+.svc-axis-node.is-current small::before{content:"当前 · "}
+@media (max-width:1100px){
+  .svc-axis{height:130px}
+  .svc-axis-node{height:130px}
+  .svc-axis::before{left:-24px;right:-24px}
+}
+@media (max-width:760px){
+  .svc-axis{height:120px}
+  .svc-axis-node{height:120px;padding:0 6px}
+  .svc-axis-node strong{font-size:13px;bottom:calc(50% + 16px)}
+  .svc-axis-node small{top:calc(50% + 16px)}
+  .svc-axis::before{left:-20px;right:-20px}
+}
