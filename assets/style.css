@@ -2303,3 +2303,8 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 
 /* center dot now lives inside the logo SVG */
 .hero-logo-dot{display:none!important}
+
+/* real WeChat QR inside the blue hero */
+.contact-qr-item .qr-slot--image{padding:10px;background:#fff}
+.contact-qr-item .qr-slot--image img{display:block;width:100%;height:100%;object-fit:contain}
+.contact-phone-lg a{color:inherit;text-decoration:none}
