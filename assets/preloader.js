@@ -9,8 +9,20 @@
   } catch (e) {}
 
   var KEY = 'jf_preloader_shown';
+  var force = false;
+  var reload = false;
+
   try {
-    if (window.sessionStorage && window.sessionStorage.getItem(KEY)) return;
+    force = new URLSearchParams(window.location.search).get('preloader') === '1';
+  } catch (e) {}
+
+  try {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    reload = !!nav && nav.type === 'reload';
+  } catch (e) {}
+
+  try {
+    if (!force && !reload && window.sessionStorage && window.sessionStorage.getItem(KEY)) return;
     window.sessionStorage.setItem(KEY, '1');
   } catch (e) {}
 
