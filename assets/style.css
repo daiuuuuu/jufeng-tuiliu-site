@@ -2464,3 +2464,14 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 @media (hover:none){.merchant-card-hit::after{opacity:1;transform:none}}
 
 
+
+/* lift the two black heroes without touching the blue ones */
+.page-about .hero.dark{background:#111214}
+.page-work .hero.dark{background:#111214}
+.page-about .hero.dark .hero-video{opacity:.26!important;filter:grayscale(1) contrast(1.05) brightness(1.08)}
+.page-work .hero.dark .hero-video{opacity:.30!important;filter:grayscale(1) contrast(1.06) brightness(1.18)}
+
+@media (max-width:760px){
+  .page-about .hero.dark .hero-video{opacity:.18!important;filter:grayscale(1) contrast(1.05) brightness(1.02)}
+  .page-work .hero.dark .hero-video{opacity:.20!important;filter:grayscale(1) contrast(1.05) brightness(1.08)}
+}
