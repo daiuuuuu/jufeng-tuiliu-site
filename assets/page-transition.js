@@ -1,0 +1,130 @@
+(function () {
+  'use strict';
+
+  if (window.__JF_PAGE_TRANSITION__) return;
+  window.__JF_PAGE_TRANSITION__ = true;
+
+  var KEY = 'jf_page_transition';
+  var reduced = false;
+  try {
+    reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch (e) {}
+
+  var css = [
+    '#jf-transition{position:fixed;inset:0;z-index:99998;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 44%,#1e63c8 0%,#1856b3 54%,#12499c 100%);transform:translateY(100%);will-change:transform;pointer-events:all;overflow:hidden}',
+    '#jf-transition.is-covered{transform:translateY(0);}',
+    '#jf-transition.is-in{transform:translateY(0);transition:transform 520ms cubic-bezier(.76,0,.24,1);}',
+    '#jf-transition.is-out{transform:translateY(-100%);transition:transform 620ms cubic-bezier(.76,0,.24,1);}',
+    '#jf-transition .jf-tr-stage{display:flex;flex-direction:column;align-items:center;gap:22px;transform:translateY(12px);opacity:0;transition:transform 480ms cubic-bezier(.2,.8,.2,1) 80ms,opacity 480ms ease 80ms}',
+    '#jf-transition.is-in .jf-tr-stage,#jf-transition.is-covered .jf-tr-stage{transform:none;opacity:1}',
+    '#jf-transition .jf-tr-mark{display:block;width:clamp(160px,18vw,260px);height:auto;opacity:.92}',
+    '#jf-transition .jf-tr-line{position:relative;width:120px;height:1px;background:rgba(255,255,255,.26);overflow:hidden}',
+    '#jf-transition .jf-tr-line i{display:block;width:100%;height:100%;background:#fff;transform:scaleX(0);transform-origin:left center;transition:transform 520ms cubic-bezier(.76,0,.24,1) 80ms}',
+    '#jf-transition.is-in .jf-tr-line i,#jf-transition.is-covered .jf-tr-line i{transform:scaleX(1)}',
+    '#jf-transition .jf-tr-label{margin:0;font-family:var(--mono,monospace);font-size:7px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.52)}',
+    'html.jf-nav-arriving body{opacity:0}',
+    '@media (prefers-reduced-motion:reduce){#jf-transition,#jf-transition *{transition:none!important}}'
+  ].join('');
+
+  function addStyle() {
+    if (!document.head) {
+      requestAnimationFrame(addStyle);
+      return;
+    }
+    if (!document.getElementById('jf-transition-style')) {
+      var style = document.createElement('style');
+      style.id = 'jf-transition-style';
+      style.appendChild(document.createTextNode(css));
+      document.head.appendChild(style);
+    }
+  }
+
+  function buildOverlay() {
+    var overlay = document.createElement('div');
+    overlay.id = 'jf-transition';
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.innerHTML = '<div class="jf-tr-stage"><img class="jf-tr-mark" src="assets/logo_white.png" alt=""><span class="jf-tr-label">HUIFENG TUILIU / 页面跳转</span><span class="jf-tr-line" aria-hidden="true"><i></i></span></div>';
+    return overlay;
+  }
+
+  function appendOverlay(covered) {
+    if (!document.body) {
+      requestAnimationFrame(function () { appendOverlay(covered); });
+      return null;
+    }
+    var existing = document.getElementById('jf-transition');
+    if (existing) return existing;
+    var overlay = buildOverlay();
+    if (covered) overlay.classList.add('is-covered');
+    document.body.appendChild(overlay);
+    document.documentElement.classList.remove('jf-nav-arriving');
+    return overlay;
+  }
+
+  function removeOverlay(overlay) {
+    if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+    var style = document.getElementById('jf-transition-style');
+    if (style && style.parentNode) style.parentNode.removeChild(style);
+  }
+
+  function leavingTo(url) {
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    var overlay = appendOverlay(false);
+    if (!overlay) {
+      window.location.href = url;
+      return;
+    }
+    // force a frame so the translate transition starts from the bottom
+    overlay.getBoundingClientRect();
+    overlay.classList.add('is-in');
+    window.setTimeout(function () { window.location.href = url; }, 530);
+  }
+
+  addStyle();
+
+  // arrival: put the curtain up before the new page paints
+  var arriving = false;
+  try {
+    arriving = sessionStorage.getItem(KEY) === '1';
+    if (arriving) sessionStorage.removeItem(KEY);
+  } catch (e) {}
+
+  if (arriving && !reduced) {
+    document.documentElement.classList.add('jf-nav-arriving');
+    addStyle();
+    var overlay = appendOverlay(true);
+    var reveal = function () {
+      var current = document.getElementById('jf-transition');
+      if (!current) {
+        requestAnimationFrame(reveal);
+        return;
+      }
+      window.setTimeout(function () {
+        current.classList.remove('is-covered');
+        current.classList.add('is-out');
+        window.setTimeout(function () { removeOverlay(current); }, 700);
+      }, 90);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal, { once: true });
+    else reveal();
+  }
+
+  if (reduced) return;
+
+  document.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var link = event.target.closest && event.target.closest('a[href]');
+    if (!link || link.hasAttribute('download')) return;
+    var target = link.getAttribute('target');
+    if (target && target !== '' && target !== '_self') return;
+    var href = link.getAttribute('href');
+    if (!href || href.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(href)) return;
+    var url;
+    try { url = new URL(link.href, window.location.href); } catch (e) { return; }
+    if (url.origin !== window.location.origin) return;
+    if (!/\.html?$/i.test(url.pathname) && url.pathname !== '/') return;
+    if (url.pathname === window.location.pathname && url.hash) return;
+    event.preventDefault();
+    leavingTo(url.href);
+  }, true);
+})();
