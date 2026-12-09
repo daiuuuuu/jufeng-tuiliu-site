@@ -120,16 +120,20 @@
         });
       });
     };
+    var revealed = false;
+    var finishReveal = function () {
+      if (revealed) return;
+      revealed = true;
+      window.setTimeout(reveal, 120);
+    };
     var startReveal = function () {
       if (document.readyState === 'complete') {
-        window.setTimeout(reveal, 120);
+        finishReveal();
         return;
       }
-      window.addEventListener('load', function () {
-        window.setTimeout(reveal, 120);
-      }, { once: true });
-      // never leave the curtain stuck if a heavy asset stalls load
-      window.setTimeout(reveal, 3200);
+      window.addEventListener('load', finishReveal, { once: true });
+      // don't leave the curtain frozen for seconds when a video stalls load
+      window.setTimeout(finishReveal, 600);
     };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startReveal, { once: true });
     else startReveal();
@@ -193,6 +197,13 @@
     try { url = new URL(link.href, window.location.href); } catch (e) { return; }
     if (url.origin !== window.location.origin) return;
     if (!/\.html?$/i.test(url.pathname) && url.pathname !== '/') return;
+    var currentPath = window.location.pathname.replace(/\/index\.html$/i, '/');
+    var nextPath = url.pathname.replace(/\/index\.html$/i, '/');
+    if (nextPath === currentPath && !url.search) {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (url.pathname === window.location.pathname && url.hash) return;
 
     event.preventDefault();
