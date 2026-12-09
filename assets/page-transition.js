@@ -189,25 +189,61 @@
   if (arriving && !reduced) {
     document.documentElement.classList.add('jf-nav-arriving');
     addStyle();
-    var overlay = appendOverlay(true);
+    appendOverlay(true);
+
+    var pausedVideos = [];
+    var revealed = false;
+
+    var pauseArrivalVideos = function () {
+      Array.prototype.forEach.call(document.querySelectorAll('video'), function (video) {
+        if (!video.paused) pausedVideos.push(video);
+        try { video.pause(); } catch (e) {}
+      });
+    };
+
     var reveal = function () {
+      if (revealed) return;
       var current = document.getElementById('jf-transition');
       if (!current) {
         requestAnimationFrame(reveal);
         return;
       }
+      revealed = true;
       requestAnimationFrame(function () {
         requestAnimationFrame(function () {
           window.setTimeout(function () {
             current.classList.remove('is-covered');
             current.classList.add('is-out');
-            window.setTimeout(function () { removeOverlay(current); }, 700);
-          }, 120);
+            window.setTimeout(function () {
+              removeOverlay(current);
+              pausedVideos.forEach(function (video) {
+                if (video.isConnected) video.play().catch(function () {});
+              });
+            }, 700);
+          }, 100);
         });
       });
     };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal, { once: true });
-    else reveal();
+
+    var revealWhenReady = function () {
+      pauseArrivalVideos();
+      if (document.readyState === 'complete') {
+        window.setTimeout(reveal, 80);
+        return;
+      }
+      window.addEventListener('load', function () {
+        pauseArrivalVideos();
+        window.setTimeout(reveal, 100);
+      }, { once: true });
+      // never keep the curtain frozen if a video/network stalls load
+      window.setTimeout(reveal, 2800);
+    };
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', revealWhenReady, { once: true });
+    } else {
+      revealWhenReady();
+    }
   }
 
   if (reduced) return;
