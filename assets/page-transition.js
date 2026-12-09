@@ -13,8 +13,8 @@
   var css = [
     '#jf-transition{position:fixed;inset:0;z-index:99998;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 44%,#1e63c8 0%,#1856b3 54%,#12499c 100%);transform:translate3d(0,100%,0);will-change:transform;backface-visibility:hidden;pointer-events:all;overflow:hidden}',
     '#jf-transition.is-covered{transform:translate3d(0,0,0);}',
-    '#jf-transition.is-in{transform:translate3d(0,0,0);transition:transform 520ms cubic-bezier(.76,0,.24,1);}',
-    '#jf-transition.is-out{transform:translate3d(0,-100%,0);transition:transform 620ms cubic-bezier(.76,0,.24,1);}',
+    '#jf-transition.is-in{transform:translate3d(0,0,0);transition:transform 460ms cubic-bezier(.16,1,.3,1);}',
+    '#jf-transition.is-out{transform:translate3d(0,-100%,0);transition:transform 540ms cubic-bezier(.4,0,.2,1);}',
     '#jf-transition .jf-tr-stage{display:flex;flex-direction:column;align-items:center;gap:22px;transform:translateY(12px);opacity:0;transition:transform 480ms cubic-bezier(.2,.8,.2,1) 80ms,opacity 480ms ease 80ms}',
     '#jf-transition.is-in .jf-tr-stage,#jf-transition.is-covered .jf-tr-stage{transform:none;opacity:1}',
     '#jf-transition .jf-tr-mark{display:block;width:clamp(160px,18vw,260px);height:auto;opacity:.92}',
@@ -74,11 +74,6 @@
       window.location.href = url;
       return;
     }
-    // stop background video decode while the curtain is moving
-    Array.prototype.forEach.call(document.querySelectorAll('video'), function (video) {
-      try { video.pause(); } catch (e) {}
-    });
-
     var navigated = false;
     var go = function () {
       if (navigated) return;
