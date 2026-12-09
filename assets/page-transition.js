@@ -67,7 +67,75 @@
     if (style && style.parentNode) style.parentNode.removeChild(style);
   }
 
+  var prefetched = new Set();
+
+  function prefetchPage(url, urgent) {
+    if (!url) return;
+    var parsed;
+    try { parsed = new URL(url, window.location.href); } catch (e) { return; }
+    if (parsed.origin !== window.location.origin) return;
+    if (!/\.html?$/i.test(parsed.pathname) && parsed.pathname !== '/') return;
+    if (parsed.pathname === window.location.pathname && !parsed.search) return;
+    var key = parsed.pathname + parsed.search;
+    if (prefetched.has(key)) return;
+    prefetched.add(key);
+    if (urgent) {
+      try { fetch(parsed.href, { credentials: 'same-origin' }).catch(function () {}); } catch (e) {}
+      return;
+    }
+    var link = document.createElement('link');
+    link.rel = 'prefetch';
+    link.as = 'document';
+    link.href = parsed.href;
+    document.head.appendChild(link);
+  }
+
+  function prefetchLink(link) {
+    if (!link) return;
+    if (link.hasAttribute('download') || link.getAttribute('target') === '_blank') return;
+    var href = link.getAttribute('href');
+    if (!href || href.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(href)) return;
+    prefetchPage(link.href, false);
+  }
+
+  function warmInternalLinks() {
+    var seen = new Set();
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      var href = link.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(href)) return;
+      var parsed;
+      try { parsed = new URL(link.href, window.location.href); } catch (e) { return; }
+      if (parsed.origin !== window.location.origin) return;
+      if (!/\.html?$/i.test(parsed.pathname) && parsed.pathname !== '/') return;
+      var key = parsed.pathname + parsed.search;
+      if (seen.has(key)) return;
+      seen.add(key);
+      prefetchPage(parsed.href, false);
+    });
+  }
+
+  document.addEventListener('pointerover', function (event) {
+    var link = event.target.closest && event.target.closest('a[href]');
+    if (link) prefetchLink(link);
+  }, { passive: true });
+  document.addEventListener('focusin', function (event) {
+    var link = event.target.closest && event.target.closest('a[href]');
+    if (link) prefetchLink(link);
+  });
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      if ('requestIdleCallback' in window) window.requestIdleCallback(warmInternalLinks, { timeout: 2200 });
+      else window.setTimeout(warmInternalLinks, 900);
+    }, { once: true });
+  } else if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(warmInternalLinks, { timeout: 2200 });
+  } else {
+    window.setTimeout(warmInternalLinks, 900);
+  }
+
   function leavingTo(url) {
+    prefetchPage(url, true);
     try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
     var overlay = appendOverlay(false);
     if (!overlay) {
