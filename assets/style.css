@@ -2486,3 +2486,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .page-about .hero.dark .hero-video,
   .page-work .hero.dark .hero-video{opacity:.14!important;filter:grayscale(1) contrast(1.05) brightness(1.04)}
 }
+
+/* restore service pages to the original brand blue */
+.svc-hero{background:var(--blue)}
+.svc-hero::after{background:linear-gradient(90deg,rgba(24,86,179,.92) 0%,rgba(24,86,179,.74) 52%,rgba(15,63,134,.88) 100%)}
