@@ -13,7 +13,8 @@
   var KEY = 'jf_page_transition';
 
   var css = [
-    '#jf-transition{position:fixed;inset:0;z-index:99998;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 44%,#1e63c8 0%,#1856b3 54%,#12499c 100%);transform:translate3d(0,100%,0);will-change:transform;backface-visibility:hidden;pointer-events:all;overflow:hidden}',
+    '#jf-transition{position:fixed;inset:0;z-index:99998;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 44%,#104f9e 0%,#0b3d7a 54%,#082f5f 100%);transform:translate3d(0,100%,0);will-change:transform;backface-visibility:hidden;pointer-events:all;overflow:hidden}',
+    '#jf-transition::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.62);box-shadow:0 -14px 34px rgba(0,0,0,.22);pointer-events:none}',
     '#jf-transition.is-in{transform:translate3d(0,0,0);transition:transform 460ms cubic-bezier(.16,1,.3,1);}',
     '#jf-transition.is-covered{transform:translate3d(0,0,0);}',
     '#jf-transition.is-out{transform:translate3d(0,-100%,0);transition:transform 560ms cubic-bezier(.4,0,.2,1);}',
