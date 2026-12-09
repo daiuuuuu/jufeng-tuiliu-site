@@ -2475,3 +2475,14 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .page-about .hero.dark .hero-video{opacity:.18!important;filter:grayscale(1) contrast(1.05) brightness(1.02)}
   .page-work .hero.dark .hero-video{opacity:.20!important;filter:grayscale(1) contrast(1.05) brightness(1.08)}
 }
+
+/* both dark heroes: same 18% film */
+.page-about .hero.dark .hero-video,
+.page-work .hero.dark .hero-video{
+  opacity:.18!important;
+  filter:grayscale(1) contrast(1.05) brightness(1.08);
+}
+@media (max-width:760px){
+  .page-about .hero.dark .hero-video,
+  .page-work .hero.dark .hero-video{opacity:.14!important;filter:grayscale(1) contrast(1.05) brightness(1.04)}
+}
