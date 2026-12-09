@@ -228,6 +228,13 @@
     if (!actions) return;
     const cta = actions.querySelector('.btn-white, .btn-blue');
     if (!cta || !/诊断/.test(cta.textContent || '')) return;
+    if (!hero.querySelector('.hero-focus-mask')) {
+      const mask = document.createElement('div');
+      mask.className = 'hero-focus-mask';
+      mask.setAttribute('aria-hidden', 'true');
+      const wrap = hero.querySelector('.wrap') || hero.firstChild;
+      hero.insertBefore(mask, wrap);
+    }
     const focus = () => hero.classList.add('is-cta-focus');
     const blur = () => hero.classList.remove('is-cta-focus');
     cta.addEventListener('pointerenter', focus);
