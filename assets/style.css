@@ -2520,15 +2520,15 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 }
 .hero.is-cta-focus :is(h1,.eyebrow,.hero-en,.hero-sub,.hero-sub-en,.hero-def,.hero-h3,.hero-meta,.hero-side,.hero-side-card),
 .svc-hero.is-cta-focus :is(.svc-hero-top,.svc-title,.svc-hero-en,.svc-lede){
-  filter:blur(1.25px);
-  opacity:.46;
+  filter:blur(.6px);
+  opacity:.62;
   transform:scale(.994);
 }
 .hero.is-cta-focus .hero-actions,
 .svc-hero.is-cta-focus .hero-actions{position:relative;z-index:6}
 @media (hover:none){
   .hero.is-cta-focus :is(h1,.eyebrow,.hero-en,.hero-sub,.hero-sub-en,.hero-def,.hero-h3,.hero-meta,.hero-side,.hero-side-card),
-  .svc-hero.is-cta-focus :is(.svc-hero-top,.svc-title,.svc-hero-en,.svc-lede){filter:blur(.75px);opacity:.66}
+  .svc-hero.is-cta-focus :is(.svc-hero-top,.svc-title,.svc-hero-en,.svc-lede){filter:blur(.4px);opacity:.74}
 }
 @media (prefers-reduced-motion:reduce){
   .hero.is-cta-focus :is(h1,.eyebrow,.hero-en,.hero-sub,.hero-sub-en,.hero-def,.hero-h3,.hero-meta,.hero-side,.hero-side-card),
@@ -2538,7 +2538,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 }
 
 /* softer CTA pop and a real blurred backdrop mask */
-.hero-focus-mask{position:absolute;inset:0;z-index:1;background:rgba(7,13,24,.16);backdrop-filter:blur(2.25px) saturate(.95);-webkit-backdrop-filter:blur(2.25px) saturate(.95);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.hero-focus-mask{position:absolute;inset:0;z-index:1;background:rgba(7,13,24,.10);backdrop-filter:blur(1.1px) saturate(.98);-webkit-backdrop-filter:blur(1.1px) saturate(.98);opacity:0;pointer-events:none;transition:opacity .35s ease}
 .svc-hero .hero-focus-mask{z-index:2;background:rgba(12,35,72,.14)}
 .hero.is-cta-focus .hero-focus-mask,.svc-hero.is-cta-focus .hero-focus-mask{opacity:1}
 .hero.is-cta-focus .hero-actions .btn-white,
