@@ -222,6 +222,20 @@
     }
   }
 
+  // hero diagnostic CTA: pop the button and blur the rest of the hero
+  document.querySelectorAll('.hero, .svc-hero').forEach((hero) => {
+    const actions = hero.querySelector('.hero-actions');
+    if (!actions) return;
+    const cta = actions.querySelector('.btn-white, .btn-blue');
+    if (!cta || !/诊断/.test(cta.textContent || '')) return;
+    const focus = () => hero.classList.add('is-cta-focus');
+    const blur = () => hero.classList.remove('is-cta-focus');
+    cta.addEventListener('pointerenter', focus);
+    cta.addEventListener('pointerleave', blur);
+    cta.addEventListener('focus', focus);
+    cta.addEventListener('blur', blur);
+  });
+
   const merchantColumns = Array.from(document.querySelectorAll('.merchant-column'));
   if (merchantColumns.length) {
     const stacked = window.matchMedia('(max-width: 760px)');

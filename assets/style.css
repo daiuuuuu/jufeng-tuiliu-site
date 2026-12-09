@@ -2512,3 +2512,33 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 @media (prefers-reduced-motion:reduce){
   .principle-panel,.principle-panel.is-active,.principle-panel.is-leaving{transition:none}
 }
+
+/* hero CTA focus: only the diagnostic button stays sharp */
+.hero :is(h1,.eyebrow,.hero-en,.hero-sub,.hero-sub-en,.hero-def,.hero-h3,.hero-meta,.hero-side,.hero-side-card),
+.svc-hero :is(.svc-hero-top,.svc-title,.svc-hero-en,.svc-lede){
+  transition:filter .35s ease,opacity .35s ease,transform .35s ease;
+}
+.hero.is-cta-focus :is(h1,.eyebrow,.hero-en,.hero-sub,.hero-sub-en,.hero-def,.hero-h3,.hero-meta,.hero-side,.hero-side-card),
+.svc-hero.is-cta-focus :is(.svc-hero-top,.svc-title,.svc-hero-en,.svc-lede){
+  filter:blur(5px);
+  opacity:.34;
+  transform:scale(.994);
+}
+.hero.is-cta-focus .hero-actions,
+.svc-hero.is-cta-focus .hero-actions{position:relative;z-index:6}
+.hero.is-cta-focus .hero-actions .btn-white,
+.svc-hero.is-cta-focus .hero-actions .btn-white{
+  transform:scale(1.065) translateY(-6px);
+  box-shadow:0 24px 54px rgba(0,0,0,.24),0 0 0 1px rgba(255,255,255,.24);
+  transition:transform .34s cubic-bezier(.2,.8,.2,1),box-shadow .34s ease,background .2s ease,color .2s ease;
+}
+@media (hover:none){
+  .hero.is-cta-focus :is(h1,.eyebrow,.hero-en,.hero-sub,.hero-sub-en,.hero-def,.hero-h3,.hero-meta,.hero-side,.hero-side-card),
+  .svc-hero.is-cta-focus :is(.svc-hero-top,.svc-title,.svc-hero-en,.svc-lede){filter:blur(3px);opacity:.6}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero.is-cta-focus :is(h1,.eyebrow,.hero-en,.hero-sub,.hero-sub-en,.hero-def,.hero-h3,.hero-meta,.hero-side,.hero-side-card),
+  .svc-hero.is-cta-focus :is(.svc-hero-top,.svc-title,.svc-hero-en,.svc-lede){filter:none;opacity:1;transform:none}
+  .hero.is-cta-focus .hero-actions .btn-white,
+  .svc-hero.is-cta-focus .hero-actions .btn-white{transform:none;box-shadow:none}
+}
