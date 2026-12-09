@@ -2593,3 +2593,5 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 @media (prefers-reduced-motion:reduce){
   .service-card > div:not(.service-top):not(.service-hover),.service-hover{transition:none}
 }
+
+.service-hover-copy{font-size:13px;line-height:1.8}
