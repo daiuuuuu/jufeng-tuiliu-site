@@ -10,15 +10,19 @@
   } catch (e) {}
   if (reduced) return;
 
+  var KEY = 'jf_page_transition';
+
   var css = [
     '#jf-transition{position:fixed;inset:0;z-index:99998;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 44%,#1e63c8 0%,#1856b3 54%,#12499c 100%);transform:translate3d(0,100%,0);will-change:transform;backface-visibility:hidden;pointer-events:all;overflow:hidden}',
     '#jf-transition.is-in{transform:translate3d(0,0,0);transition:transform 460ms cubic-bezier(.16,1,.3,1);}',
+    '#jf-transition.is-covered{transform:translate3d(0,0,0);}',
+    '#jf-transition.is-out{transform:translate3d(0,-100%,0);transition:transform 560ms cubic-bezier(.4,0,.2,1);}',
     '#jf-transition .jf-tr-stage{display:flex;flex-direction:column;align-items:center;gap:22px;transform:translateY(12px);opacity:0;transition:transform 420ms cubic-bezier(.2,.8,.2,1) 60ms,opacity 420ms ease 60ms}',
-    '#jf-transition.is-in .jf-tr-stage{transform:none;opacity:1}',
+    '#jf-transition.is-in .jf-tr-stage,#jf-transition.is-covered .jf-tr-stage{transform:none;opacity:1}',
     '#jf-transition .jf-tr-mark{display:block;width:clamp(160px,18vw,260px);height:auto;opacity:.92}',
     '#jf-transition .jf-tr-line{position:relative;width:120px;height:1px;background:rgba(255,255,255,.26);overflow:hidden}',
     '#jf-transition .jf-tr-line i{display:block;width:100%;height:100%;background:#fff;transform:scaleX(0);transform-origin:left center;transition:transform 460ms cubic-bezier(.16,1,.3,1) 60ms}',
-    '#jf-transition.is-in .jf-tr-line i{transform:scaleX(1)}',
+    '#jf-transition.is-in .jf-tr-line i,#jf-transition.is-covered .jf-tr-line i{transform:scaleX(1)}',
     '#jf-transition .jf-tr-label{margin:0;font-family:var(--mono,monospace);font-size:7px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.52)}',
     '@media (prefers-reduced-motion:reduce){#jf-transition,#jf-transition *{transition:none!important}}'
   ].join('');
@@ -44,7 +48,7 @@
     return overlay;
   }
 
-  function appendOverlay() {
+  function appendOverlay(covered) {
     if (!document.body) {
       requestAnimationFrame(appendOverlay);
       return null;
@@ -52,6 +56,7 @@
     var existing = document.getElementById('jf-transition');
     if (existing) return existing;
     var overlay = buildOverlay();
+    if (covered) overlay.classList.add('is-covered');
     document.body.appendChild(overlay);
     return overlay;
   }
@@ -87,9 +92,41 @@
     prefetchPage(link.href, false);
   }
 
+  var arriving = false;
+  try {
+    arriving = sessionStorage.getItem(KEY) === '1';
+    if (arriving) sessionStorage.removeItem(KEY);
+  } catch (e) {}
+
+  function prepareArrival() {
+    addStyle();
+    appendOverlay(true);
+    var reveal = function () {
+      var current = document.getElementById('jf-transition');
+      if (!current) {
+        requestAnimationFrame(reveal);
+        return;
+      }
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          window.setTimeout(function () {
+            current.classList.remove('is-covered');
+            current.classList.add('is-out');
+            window.setTimeout(function () {
+              if (current.parentNode) current.parentNode.removeChild(current);
+              if (typeof preloadCurtain === 'function') preloadCurtain();
+            }, 650);
+          }, 80);
+        });
+      });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal, { once: true });
+    else reveal();
+  }
+
   addStyle();
 
-  // preload the transition layer on the current page; the target page gets no curtain
+  // preload the curtain on this page; only the light handoff layer is used on arrival
   var preloadCurtain = function () {
     if (!document.body) {
       requestAnimationFrame(preloadCurtain);
@@ -97,8 +134,13 @@
     }
     appendOverlay();
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', preloadCurtain, { once: true });
-  else preloadCurtain();
+  if (arriving) {
+    prepareArrival();
+  } else if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', preloadCurtain, { once: true });
+  } else {
+    preloadCurtain();
+  }
 
   function warmInternalLinks() {
     document.querySelectorAll('a[href]').forEach(function (link) {
@@ -143,6 +185,7 @@
     if (url.pathname === window.location.pathname && url.hash) return;
 
     event.preventDefault();
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
     prefetchPage(url.href, true);
 
     var overlay = appendOverlay();
