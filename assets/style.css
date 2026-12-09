@@ -2546,3 +2546,28 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 @media (prefers-reduced-motion:reduce){
   .hero-focus-mask{display:none}
 }
+
+/* homepage hero card: hover reveals the company snapshot */
+.hero-side-card{cursor:default}
+.hero-side-card .card-body{display:grid}
+.hero-side-card .card-default,.hero-side-card .card-reveal{grid-area:1/1;transition:opacity .4s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+.hero-side-card .card-reveal{opacity:0;transform:translateY(10px);pointer-events:none}
+.hero-side-card:hover .card-default,.hero-side-card:focus .card-default{opacity:0;transform:translateY(-8px)}
+.hero-side-card:hover .card-reveal,.hero-side-card:focus .card-reveal{opacity:1;transform:none}
+.hero-side-card:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.card-reveal-copy{font-size:12px;line-height:1.8;color:var(--muted);margin-top:14px}
+.card-reveal .foot{margin-top:18px}
+@media (prefers-reduced-motion:reduce){
+  .hero-side-card .card-default,.hero-side-card .card-reveal{transition:none}
+}
+
+/* balance the revealed card */
+.hero-side-card .card-reveal{display:flex;flex-direction:column}
+.hero-side-card .card-reveal h2{font-size:clamp(30px,2.4vw,40px);line-height:1;letter-spacing:-.055em}
+.hero-side-card .card-reveal .foot{margin-top:auto;padding-top:18px}
+
+/* fill the revealed company card with the key numbers */
+.card-reveal-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.card-reveal-facts span{font-family:var(--mono);font-size:7px;letter-spacing:.04em;color:#8A9095;white-space:nowrap}
+.card-reveal-facts b{display:block;font-family:var(--cond);font-size:clamp(24px,2vw,30px);line-height:1;font-weight:600;letter-spacing:-.03em;color:var(--ink);margin-bottom:4px}
+.card-reveal .foot{margin-top:16px}
