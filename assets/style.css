@@ -2316,3 +2316,89 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 /* company overview now has two open columns */
 .about-overview{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(34px,5vw,90px)}
 @media (max-width:900px){.about-overview{grid-template-columns:1fr}}
+
+/* company strength: open editorial spread, story leads, Suzhou is the colophon */
+.about-overview{
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(220px,.55fr);
+  column-gap:clamp(44px,8vw,140px);
+  row-gap:clamp(38px,5vw,72px);
+  align-items:start;
+}
+.about-story-block{min-width:0;max-width:920px}
+.about-story-block h2{
+  font-size:clamp(44px,4.8vw,74px);
+  line-height:.98;
+  letter-spacing:-.06em;
+  margin-top:26px;
+  text-wrap:balance;
+}
+.about-story-copy{
+  max-width:620px;
+  margin-top:26px;
+  font-size:14px;
+  line-height:1.85;
+  color:rgba(255,255,255,.62);
+}
+.about-story-en{
+  margin-top:18px;
+  font-family:var(--mono);
+  font-size:7px;
+  line-height:1.6;
+  color:rgba(255,255,255,.34);
+}
+.about-place-block{min-width:0;padding-top:2px}
+.about-place-block h3{
+  margin-top:18px;
+  font-size:clamp(50px,4.6vw,72px);
+  line-height:.84;
+  letter-spacing:-.07em;
+}
+.about-place-copy{
+  max-width:240px;
+  margin-top:20px;
+  font-size:12px;
+  line-height:1.75;
+  color:rgba(255,255,255,.58);
+}
+.about-place-en{
+  margin-top:10px;
+  font-family:var(--mono);
+  font-size:7px;
+  line-height:1.6;
+  color:rgba(255,255,255,.3);
+}
+.about-facts-row{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(20px,3vw,48px);
+  border-top:1px solid rgba(255,255,255,.14);
+  padding-top:18px;
+}
+.about-facts-row span{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  font-family:var(--mono);
+  font-size:8px;
+  letter-spacing:.04em;
+  color:rgba(255,255,255,.46);
+}
+.about-facts-row b{
+  font-family:var(--cond);
+  font-size:clamp(24px,2vw,34px);
+  line-height:1;
+  font-weight:600;
+  letter-spacing:-.03em;
+  color:#fff;
+}
+@media (max-width:900px){
+  .about-overview{grid-template-columns:1fr;row-gap:44px}
+  .about-place-block{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;align-items:end}
+  .about-place-block .mono{grid-column:1/-1}
+  .about-place-block h3{grid-column:1}
+  .about-place-copy{grid-column:2;margin-top:0}
+  .about-place-en{grid-column:2}
+  .about-facts-row{grid-template-columns:1fr;gap:12px}
+}
