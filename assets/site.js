@@ -321,6 +321,139 @@
       });
     });
 
+    const autoScrollSection = document.querySelector('.merchant-columns');
+    if (autoScrollSection && !reducedMotion.matches) {
+      const autoDelays = [1200, 2100, 3000, 3900];
+      const autoInterval = 4200;
+      const autoStates = new Map();
+      let sectionVisible = false;
+
+      merchantColumns.forEach((column, index) => {
+        autoStates.set(column, {
+          index,
+          timer: null,
+          pauseTimer: null,
+          paused: false,
+          started: false
+        });
+      });
+
+      const canAutoScroll = (column) => {
+        const state = autoStates.get(column);
+        return state && !state.paused && sectionVisible && !stacked.matches && !reducedMotion.matches && !document.hidden && column.scrollHeight > column.clientHeight + 4;
+      };
+
+      const clearAutoTimer = (column) => {
+        const state = autoStates.get(column);
+        if (!state) return;
+        if (state.timer) window.clearTimeout(state.timer);
+        state.timer = null;
+      };
+
+      const scheduleAuto = (column, first = false) => {
+        const state = autoStates.get(column);
+        if (!state) return;
+        clearAutoTimer(column);
+        if (!canAutoScroll(column)) return;
+        const delay = first ? (autoDelays[state.index] || 1200 + state.index * 900) : autoInterval;
+        state.timer = window.setTimeout(() => {
+          state.timer = null;
+          if (!canAutoScroll(column)) return;
+          const active = activeCardOf(column);
+          const cards = Array.from(column.querySelectorAll('.merchant-card'));
+          if (!active || !cards.length) {
+            scheduleAuto(column);
+            return;
+          }
+          const index = cards.indexOf(active);
+          const next = cards[index + 1];
+          if (!next) {
+            cloneSet(column).forEach((clone) => column.appendChild(clone));
+            scheduleAuto(column);
+            return;
+          }
+          centerCard(column, next, true);
+          scheduleAuto(column);
+        }, delay);
+      };
+
+      const startAll = () => {
+        merchantColumns.forEach((column, index) => {
+          const state = autoStates.get(column);
+          if (!state) return;
+          scheduleAuto(column, !state.started);
+          state.started = true;
+        });
+      };
+
+      const stopAll = () => merchantColumns.forEach(clearAutoTimer);
+
+      merchantColumns.forEach((column) => {
+        const state = autoStates.get(column);
+
+        const pause = (resumeAfter = 0) => {
+          if (!state) return;
+          state.paused = true;
+          clearAutoTimer(column);
+          if (state.pauseTimer) window.clearTimeout(state.pauseTimer);
+          if (resumeAfter > 0) {
+            state.pauseTimer = window.setTimeout(() => {
+              state.paused = false;
+              state.pauseTimer = null;
+              scheduleAuto(column);
+            }, resumeAfter);
+          }
+        };
+
+        const resume = () => {
+          if (!state) return;
+          state.paused = false;
+          if (state.pauseTimer) window.clearTimeout(state.pauseTimer);
+          state.pauseTimer = null;
+          scheduleAuto(column);
+        };
+
+        column.addEventListener('pointerenter', () => pause());
+        column.addEventListener('pointerleave', () => resume());
+        column.addEventListener('focusin', () => pause());
+        column.addEventListener('focusout', (event) => {
+          if (!column.contains(event.relatedTarget)) resume();
+        });
+        column.addEventListener('pointerdown', () => pause(5000), { passive: true });
+        column.addEventListener('wheel', () => pause(4500), { passive: true });
+        column.addEventListener('touchstart', () => pause(5000), { passive: true });
+        column.addEventListener('keydown', () => pause(4500));
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            sectionVisible = entry.isIntersecting;
+            if (sectionVisible) startAll();
+            else stopAll();
+          });
+        }, { threshold: 0.15 }).observe(autoScrollSection);
+      } else {
+        sectionVisible = true;
+        startAll();
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopAll();
+        else startAll();
+      });
+
+      stacked.addEventListener?.('change', () => {
+        if (stacked.matches) stopAll();
+        else startAll();
+      });
+
+      reducedMotion.addEventListener?.('change', () => {
+        if (reducedMotion.matches) stopAll();
+        else startAll();
+      });
+    }
+
     window.addEventListener('resize', () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => merchantColumns.forEach((column) => layoutColumn(column, false)), 180);
