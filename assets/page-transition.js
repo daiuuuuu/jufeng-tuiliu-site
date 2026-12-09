@@ -120,8 +120,19 @@
         });
       });
     };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal, { once: true });
-    else reveal();
+    var startReveal = function () {
+      if (document.readyState === 'complete') {
+        window.setTimeout(reveal, 120);
+        return;
+      }
+      window.addEventListener('load', function () {
+        window.setTimeout(reveal, 120);
+      }, { once: true });
+      // never leave the curtain stuck if a heavy asset stalls load
+      window.setTimeout(reveal, 3200);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startReveal, { once: true });
+    else startReveal();
   }
 
   addStyle();
