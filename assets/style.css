@@ -2445,3 +2445,10 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .about-story-copy,.about-place-copy{font-size:15px}
   .about-fact .fact-line{font-size:30px}
 }
+
+/* scroll reveal: copy of the reference site rhythm */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 700ms ease,transform 700ms ease}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+}

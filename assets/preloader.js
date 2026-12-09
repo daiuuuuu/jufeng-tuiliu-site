@@ -1,0 +1,87 @@
+(function () {
+  'use strict';
+
+  if (window.__JF_PRELOADER__) return;
+  window.__JF_PRELOADER__ = true;
+
+  try {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  } catch (e) {}
+
+  var KEY = 'jf_preloader_shown';
+  try {
+    if (window.sessionStorage && window.sessionStorage.getItem(KEY)) return;
+    window.sessionStorage.setItem(KEY, '1');
+  } catch (e) {}
+
+  var started = performance.now();
+  var hold = 700;
+  var fade = 620;
+  var max = 2500;
+  var mark = 'assets/mark_blue.png';
+
+  var css = [
+    '#ma-preloader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;pointer-events:all;background:radial-gradient(120% 90% at 50% 44%,#ffffff 0%,#f3f5f8 100%);opacity:1;transition:opacity ' + fade + 'ms ease,visibility 0s linear ' + fade + 'ms;}',
+    '#ma-preloader.is-hidden{opacity:0;pointer-events:none;visibility:hidden;}',
+    '#ma-preloader .ma-pl-stage{display:flex;flex-direction:column;align-items:center;gap:26px;transition:transform ' + fade + 'ms cubic-bezier(0.4,0,0.2,1),opacity ' + fade + 'ms ease;}',
+    '#ma-preloader.is-hidden .ma-pl-stage{transform:translateY(-8px);opacity:0;}',
+    '#ma-preloader .ma-pl-mark{width:clamp(58px,7vw,100px);height:auto;display:block;opacity:0;transform:translateY(10px) scale(0.97);animation:ma-pl-mark-in 760ms 120ms cubic-bezier(0.2,0.7,0.2,1) forwards;user-select:none;}',
+    '#ma-preloader .ma-pl-track{position:relative;width:120px;height:2px;border-radius:999px;background:rgba(15,23,42,0.08);overflow:hidden;opacity:0;animation:ma-pl-track-in 520ms 360ms ease forwards;}',
+    '#ma-preloader .ma-pl-track::after{content:"";position:absolute;top:0;left:0;height:100%;width:42%;border-radius:999px;background:linear-gradient(90deg,rgba(24,86,179,0) 0%,#1856b3 50%,rgba(24,86,179,0) 100%);animation:ma-pl-track-glide 1500ms 520ms cubic-bezier(0.45,0,0.55,1) infinite;}',
+    '@keyframes ma-pl-mark-in{0%{opacity:0;transform:translateY(10px) scale(0.97);}100%{opacity:1;transform:translateY(0) scale(1);}}',
+    '@keyframes ma-pl-track-in{0%{opacity:0;}100%{opacity:1;}}',
+    '@keyframes ma-pl-track-glide{0%{transform:translateX(-120%);}100%{transform:translateX(290%);}}',
+    '@media (prefers-reduced-motion:reduce){#ma-preloader,#ma-preloader *{animation:none!important;transition:opacity ' + fade + 'ms ease!important;}#ma-preloader .ma-pl-mark{opacity:1!important;transform:none!important;}#ma-preloader .ma-pl-track{opacity:1!important;}#ma-preloader .ma-pl-track::after{display:none!important;}#ma-preloader.is-hidden{opacity:0;visibility:hidden;}}'
+  ].join('');
+
+  function addStyle() {
+    if (!document.head) {
+      requestAnimationFrame(addStyle);
+      return;
+    }
+    if (!document.getElementById('ma-preloader-style')) {
+      var style = document.createElement('style');
+      style.id = 'ma-preloader-style';
+      style.appendChild(document.createTextNode(css));
+      document.head.appendChild(style);
+    }
+  }
+
+  function addOverlay() {
+    if (!document.body) {
+      requestAnimationFrame(addOverlay);
+      return;
+    }
+    if (document.getElementById('ma-preloader')) return;
+    var overlay = document.createElement('div');
+    overlay.id = 'ma-preloader';
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay.setAttribute('role', 'presentation');
+    overlay.innerHTML = '<div class="ma-pl-stage"><img class="ma-pl-mark" src="' + mark + '" alt="" draggable="false"><div class="ma-pl-track" aria-hidden="true"></div></div>';
+    document.body.insertBefore(overlay, document.body.firstChild);
+  }
+
+  function hide() {
+    var overlay = document.getElementById('ma-preloader');
+    if (!overlay || overlay.classList.contains('is-hidden')) return;
+    overlay.classList.add('is-hidden');
+    window.setTimeout(function () {
+      if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+      var style = document.getElementById('ma-preloader-style');
+      if (style && style.parentNode) style.parentNode.removeChild(style);
+    }, fade + 80);
+  }
+
+  function schedule() {
+    var elapsed = performance.now() - started;
+    window.setTimeout(hide, Math.max(0, hold - elapsed));
+  }
+
+  addStyle();
+  addOverlay();
+
+  if (document.readyState !== 'loading') schedule();
+  else document.addEventListener('DOMContentLoaded', schedule, { once: true });
+
+  window.setTimeout(hide, max);
+})();

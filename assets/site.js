@@ -327,6 +327,52 @@
     }, { passive: true });
   }
 
+  // text reveal: 700ms fade + 28px rise, triggered at 16% viewport
+  const reduceReveal = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceReveal) {
+    const revealItems = [];
+    const seenReveal = new Set();
+    const addReveal = (el, delay) => {
+      if (!el || seenReveal.has(el)) return;
+      seenReveal.add(el);
+      el.classList.add('reveal');
+      if (delay) el.style.transitionDelay = delay + 'ms';
+      revealItems.push(el);
+    };
+
+    document.querySelectorAll('main .section-intro, main .svc-intro-grid > div, main .about-story-block, main .about-place-block, main .about-facts-row, main .faq-intro, main .faq-item').forEach((el, i) => {
+      addReveal(el, el.classList.contains('faq-item') ? (i % 4) * 60 : 0);
+    });
+
+    document.querySelectorAll('main .hero-grid > div:first-child, main .benchmark > div:first-child, main .contact-hero-copy').forEach((el) => addReveal(el, 0));
+
+    [
+      ['main .service-card', 60],
+      ['main .report-item', 50],
+      ['main .glossary-item', 50],
+      ['main .svc-scope-item', 45],
+      ['main .svc-deliverable', 40],
+      ['main .svc-process-step', 40]
+    ].forEach(([selector, step]) => {
+      document.querySelectorAll(selector).forEach((el, i) => addReveal(el, (i % 4) * step));
+    });
+
+    document.querySelectorAll('main .svc-hero .wrap > h1, main .svc-hero .wrap > .svc-hero-en, main .svc-hero .wrap > .svc-hero-bottom').forEach((el, i) => addReveal(el, i * 90));
+
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        });
+      }, { threshold: 0.16 });
+      revealItems.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealItems.forEach((el) => el.classList.add('is-visible'));
+    }
+  }
+
   const year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 })();
