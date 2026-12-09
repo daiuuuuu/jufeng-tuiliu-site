@@ -122,6 +122,13 @@
   if (principleTabs.length) {
     const principlePanels = Array.from(document.querySelectorAll('.principle-panel'));
     const principleCount = document.getElementById('principleCount');
+    let currentPrinciple = -1;
+
+    principlePanels.forEach((panel, i) => {
+      panel.hidden = false;
+      panel.setAttribute('aria-hidden', i === 0 ? 'false' : 'true');
+    });
+
     const activatePrinciple = (index) => {
       principleTabs.forEach((tab, i) => {
         const active = i === index;
@@ -129,10 +136,29 @@
         tab.setAttribute('aria-selected', String(active));
         tab.tabIndex = active ? 0 : -1;
       });
+
       principlePanels.forEach((panel, i) => {
-        panel.classList.toggle('is-active', i === index);
-        panel.hidden = i !== index;
+        if (i === index) {
+          panel.hidden = false;
+          panel.setAttribute('aria-hidden', 'false');
+          panel.classList.remove('is-leaving');
+          panel.classList.add('is-active');
+          return;
+        }
+        if (panel.classList.contains('is-active')) {
+          panel.classList.remove('is-active');
+          panel.classList.add('is-leaving');
+          panel.setAttribute('aria-hidden', 'true');
+          window.setTimeout(function () {
+            if (!panel.classList.contains('is-active')) panel.classList.remove('is-leaving');
+          }, 920);
+        } else {
+          panel.setAttribute('aria-hidden', 'true');
+          panel.classList.remove('is-leaving');
+        }
       });
+
+      currentPrinciple = index;
       if (principleCount) principleCount.textContent = `0${index + 1} / 04`;
     };
     principleTabs.forEach((tab, index) => {

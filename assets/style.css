@@ -2502,3 +2502,13 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
   .principles-section{height:auto;padding-top:clamp(64px,7vw,100px);padding-bottom:clamp(60px,7vw,100px)}
   .principles-sticky{position:static;height:auto;padding:0;overflow:visible}
 }
+
+
+/* culture panels: slower crossfade */
+.principle-panels{position:relative;display:grid;align-items:start}
+.principle-panel{grid-area:1/1;width:100%;opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),visibility 0s linear .9s}
+.principle-panel.is-active{opacity:1;visibility:visible;transform:none;pointer-events:auto;animation:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.principle-panel.is-leaving{opacity:0;visibility:visible;transform:translateY(-14px);pointer-events:none;transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),visibility 0s linear .9s}
+@media (prefers-reduced-motion:reduce){
+  .principle-panel,.principle-panel.is-active,.principle-panel.is-leaving{transition:none}
+}
