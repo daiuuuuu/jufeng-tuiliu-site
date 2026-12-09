@@ -241,6 +241,16 @@
     cta.addEventListener('pointerleave', blur);
     cta.addEventListener('focus', focus);
     cta.addEventListener('blur', blur);
+
+    const card = hero.querySelector('.hero-side-card');
+    if (card) {
+      const cardFocus = () => hero.classList.add('is-card-focus');
+      const cardBlur = () => hero.classList.remove('is-card-focus');
+      card.addEventListener('pointerenter', cardFocus);
+      card.addEventListener('pointerleave', cardBlur);
+      card.addEventListener('focus', cardFocus);
+      card.addEventListener('blur', cardBlur);
+    }
   });
 
   const merchantColumns = Array.from(document.querySelectorAll('.merchant-column'));
