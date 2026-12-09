@@ -2463,23 +2463,4 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 .merchant-card-hit:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (hover:none){.merchant-card-hit::after{opacity:1;transform:none}}
 
-/* top fade: content dissolves under the fixed navigation */
-body::before{
-  content:"";
-  position:fixed;
-  top:0;
-  left:0;
-  right:0;
-  height:clamp(104px,11vh,124px);
-  z-index:80;
-  pointer-events:none;
-  background:linear-gradient(180deg,rgba(6,10,18,.36) 0%,rgba(6,10,18,.15) 45%,rgba(6,10,18,0) 100%);
-  transition:background .25s ease,opacity .25s ease;
-}
-body.page-light::before,
-body:has(.site-header.is-scrolled)::before{
-  background:linear-gradient(180deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.34) 45%,rgba(255,255,255,0) 100%);
-}
-@media (max-width:760px){
-  body::before{height:110px}
-}
+
