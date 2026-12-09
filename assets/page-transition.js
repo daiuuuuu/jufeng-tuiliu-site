@@ -89,7 +89,29 @@
 
   addStyle();
 
-  // build the curtain only when the visitor shows intent, not during page load
+  // preload the transition layer on the current page; the target page gets no curtain
+  var preloadCurtain = function () {
+    if (!document.body) {
+      requestAnimationFrame(preloadCurtain);
+      return;
+    }
+    appendOverlay();
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', preloadCurtain, { once: true });
+  else preloadCurtain();
+
+  function warmInternalLinks() {
+    document.querySelectorAll('a[href]').forEach(function (link) {
+      var href = link.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#' || /^(mailto|tel|javascript):/i.test(href)) return;
+      if (link.getAttribute('target') === '_blank' || link.hasAttribute('download')) return;
+      prefetchPage(link.href, false);
+    });
+  }
+  if ('requestIdleCallback' in window) window.requestIdleCallback(warmInternalLinks, { timeout: 2000 });
+  else window.setTimeout(warmInternalLinks, 800);
+
+  // keep prefetch on intent
   document.addEventListener('pointerover', function (event) {
     var link = event.target.closest && event.target.closest('a[href]');
     if (!link) return;
