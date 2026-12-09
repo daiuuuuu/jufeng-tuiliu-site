@@ -27,9 +27,10 @@
   } catch (e) {}
 
   var started = performance.now();
-  var hold = 700;
-  var fade = 620;
-  var max = 2500;
+  var shownAt = 0;
+  var hold = 1200;
+  var fade = 700;
+  var max = 3500;
   var mark = 'assets/mark_blue.png';
 
   var css = [
@@ -71,6 +72,7 @@
     overlay.setAttribute('role', 'presentation');
     overlay.innerHTML = '<div class="ma-pl-stage"><img class="ma-pl-mark" src="' + mark + '" alt="" draggable="false"><div class="ma-pl-track" aria-hidden="true"></div></div>';
     document.body.insertBefore(overlay, document.body.firstChild);
+    shownAt = performance.now();
   }
 
   function hide() {
@@ -85,7 +87,11 @@
   }
 
   function schedule() {
-    var elapsed = performance.now() - started;
+    if (!shownAt) {
+      window.requestAnimationFrame(schedule);
+      return;
+    }
+    var elapsed = performance.now() - shownAt;
     window.setTimeout(hide, Math.max(0, hold - elapsed));
   }
 
