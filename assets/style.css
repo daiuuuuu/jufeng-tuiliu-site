@@ -2490,3 +2490,15 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 /* restore service pages to the original brand blue */
 .svc-hero{background:var(--blue)}
 .svc-hero::after{background:linear-gradient(90deg,rgba(24,86,179,.92) 0%,rgba(24,86,179,.74) 52%,rgba(15,63,134,.88) 100%)}
+
+
+/* culture section: pin at the viewport edge, scroll advances each principle */
+.principles-section{position:relative;height:calc(100svh * 4);padding:0;background:#fff}
+.principles-sticky{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:clamp(86px,10vh,112px) 0 18px;box-sizing:border-box;overflow:hidden}
+.principles-sticky .wrap{width:100%}
+.principle-panel.is-active{animation:principle-in .44s cubic-bezier(.2,.8,.2,1) both}
+@keyframes principle-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media (max-width:1100px), (prefers-reduced-motion:reduce){
+  .principles-section{height:auto;padding-top:clamp(64px,7vw,100px);padding-bottom:clamp(60px,7vw,100px)}
+  .principles-sticky{position:static;height:auto;padding:0;overflow:visible}
+}
