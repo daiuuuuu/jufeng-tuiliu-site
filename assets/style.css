@@ -2454,3 +2454,11 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 }
 
 
+
+/* merchant cards open the verified Douyin profile */
+.merchant-card{position:relative;cursor:pointer}
+.merchant-card-hit{position:absolute;inset:0;z-index:6;border-radius:inherit;text-decoration:none}
+.merchant-card-hit::after{content:"抖音主页 ↗";position:absolute;top:12px;right:12px;padding:6px 9px;border-radius:999px;background:rgba(11,11,12,.78);color:#fff;font-family:var(--mono);font-size:7px;letter-spacing:.04em;opacity:0;transform:translateY(-3px);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+.merchant-card:hover .merchant-card-hit::after,.merchant-card-hit:focus-visible::after{opacity:1;transform:none}
+.merchant-card-hit:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (hover:none){.merchant-card-hit::after{opacity:1;transform:none}}
