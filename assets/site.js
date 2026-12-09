@@ -308,7 +308,7 @@
       }, { passive: true });
 
       Array.from(column.querySelectorAll('.merchant-card')).forEach((card) => {
-        card.tabIndex = card.dataset.loopClone === 'true' || card.querySelector('.merchant-card-hit') ? -1 : 0;
+        card.tabIndex = card.dataset.loopClone === 'true' ? -1 : 0;
         card.addEventListener('click', (event) => {
           if (event.target.closest('a,button')) return;
           centerCard(column, card, true);
