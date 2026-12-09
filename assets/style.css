@@ -2312,3 +2312,7 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 /* company overview: remove the card frames */
 .about-overview{gap:clamp(28px,3.4vw,58px)}
 .about-card{background:transparent;border:0;border-radius:0;padding:0;min-height:300px}
+
+/* company overview now has two open columns */
+.about-overview{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(34px,5vw,90px)}
+@media (max-width:900px){.about-overview{grid-template-columns:1fr}}
