@@ -53,6 +53,7 @@
     menu.classList.remove('open');
     menu.setAttribute('aria-hidden','true');
     toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-label','打开菜单');
     document.body.classList.remove('menu-open');
   };
   if (toggle && menu) {
@@ -60,9 +61,13 @@
       const open = menu.classList.toggle('open');
       menu.setAttribute('aria-hidden', String(!open));
       toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
       document.body.classList.toggle('menu-open', open);
     });
     menu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && document.body.classList.contains('menu-open')) closeMenu();
+    });
   }
 
   const serviceTrigger = document.querySelector('[data-service-menu]');
