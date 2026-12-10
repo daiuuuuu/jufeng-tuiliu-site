@@ -2595,3 +2595,8 @@ a.bench-card:hover{transform:translateY(-3px);box-shadow:0 26px 58px rgba(15,63,
 }
 
 .service-hover-copy{font-size:13px;line-height:1.8}
+
+/* behind-the-scenes stills */
+.gallery-tile img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.gallery-tile:hover img{transform:scale(1.035)}
+@media (prefers-reduced-motion:reduce){.gallery-tile img{transition:none}}
