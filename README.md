@@ -46,6 +46,30 @@
 - 公司宣传片截帧在 `assets/photos/behind-*.jpg`。
 - 商家形象照、公司名称、案例数字对外使用前，仍需确认肖像与案例授权。
 
+## 代码结构
+
+```text
+*.html                 12 个静态页面；顶部有页面结构说明
+assets/style.css       单文件 CSS；文件头有阅读顺序和层叠约定
+assets/site.js         导航、菜单、文化滚动、卡片、商家列、进入动画
+assets/page-transition.js  页面转场
+assets/preloader.js    开屏
+assets/video/          12 条网页版视频（480p 上限 / 24fps / 无音轨）
+assets/merchants/      商家肖像
+assets/photos/         公司照片、宣传片截帧
+assets/qr/             公众号、微信二维码
+docs/screenshots/      历史页面截图，不参与网站运行
+```
+
+### 交接说明
+
+- 没有构建步骤，直接把仓库根目录当静态站点部署。
+- 每个 HTML 都完整包含 header/footer；没有模板引擎。改导航或页脚时，需要同步 12 个页面。
+- `style.css` 后半部分是页面级美术覆盖，**不要重排顺序**；新增覆盖追加到文件末尾。
+- JS 全部使用原生 API，无外部依赖；模块在页面没有对应 DOM 时会静默跳过。
+- 目前没有后端、表单提交、统计脚本或 CMS。
+- 视频原片不放在仓库里，避免把 30MB 原始素材带到托管空间。
+
 ## 部署
 
 - 线上地址：`https://daiuuuuu.github.io/jufeng-tuiliu-site/`

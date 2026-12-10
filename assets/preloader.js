@@ -1,3 +1,12 @@
+/**
+ * 飓风推流官网 · 开屏
+ * ---------------------------------------------------------------------------
+ * 规则：
+ *   - 首次进入或刷新时播放；站内跳转不重播（sessionStorage）。
+ *   - 支持 ?preloader=1 强制预览。
+ *   - 最多停留 3.5s，避免资源异常时卡住页面。
+ *   - prefers-reduced-motion 下直接跳过。
+ */
 (function () {
   'use strict';
 
@@ -26,6 +35,7 @@
     window.sessionStorage.setItem(KEY, '1');
   } catch (e) {}
 
+  // 时间从遮罩真正插入 DOM 开始算，避免 head 解析时间导致开屏一闪而过。
   var started = performance.now();
   var shownAt = 0;
   var hold = 1200;
@@ -75,6 +85,7 @@
     shownAt = performance.now();
   }
 
+  // 淡出后同时移除 DOM 和注入的样式，避免长期占用节点。
   function hide() {
     var overlay = document.getElementById('ma-preloader');
     if (!overlay || overlay.classList.contains('is-hidden')) return;

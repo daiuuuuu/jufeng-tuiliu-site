@@ -1,3 +1,23 @@
+/**
+ * 飓风推流官网 · 页面转场
+ * ---------------------------------------------------------------------------
+ * 目标：点击站内链接时先播幕布，再导航；目标页不阻塞加载、不锁 body、不暂停视频。
+ *
+ * 流程：
+ *   源页 click
+ *     → sessionStorage 标记
+ *     → 提前 fetch 目标 HTML
+ *     → 幕布 .is-in 上升
+ *     → transitionend + 80ms 后导航（800ms 兜底）
+ *   目标页
+ *     → 读到标记，立即插入 covered 幕布
+ *     → load 或 600ms 兜底后 .is-out 退场
+ *     → 650ms 后移除幕布并预加载下一次
+ *
+ * 注意：
+ *   - 幕布 CSS 由 JS 注入，页面 HTML 不需要额外节点。
+ *   - 同页链接只滚回顶部，不播转场。
+ */
 (function () {
   'use strict';
 
@@ -10,6 +30,7 @@
   } catch (e) {}
   if (reduced) return;
 
+  // sessionStorage key：只在一次真实跨页跳转中传递“该播入场”的信号。
   var KEY = 'jf_page_transition';
 
   var css = [
@@ -27,6 +48,7 @@
     '@media (prefers-reduced-motion:reduce){#jf-transition,#jf-transition *{transition:none!important}}'
   ].join('');
 
+  // 幕布样式集中注入，避免每个页面复制同一段 CSS。
   function addStyle() {
     if (!document.head) {
       requestAnimationFrame(addStyle);
@@ -63,6 +85,7 @@
 
   var prefetched = new Set();
 
+  // 站内 HTML 预取：空闲时用 <link rel=prefetch>，点击时用 fetch 抢跑。
   function prefetchPage(url, urgent) {
     if (!url) return;
     var parsed;
@@ -98,6 +121,7 @@
     if (arriving) sessionStorage.removeItem(KEY);
   } catch (e) {}
 
+  // 目标页入场：先覆盖，再等页面可绘制后向上退场。
   function prepareArrival() {
     addStyle();
     appendOverlay(true);
@@ -141,7 +165,7 @@
 
   addStyle();
 
-  // preload the curtain on this page; only the light handoff layer is used on arrival
+  // 在当前页预建幕布：点击时可以直接播放，不必临时创建 DOM。
   var preloadCurtain = function () {
     if (!document.body) {
       requestAnimationFrame(preloadCurtain);
@@ -168,7 +192,7 @@
   if ('requestIdleCallback' in window) window.requestIdleCallback(warmInternalLinks, { timeout: 2000 });
   else window.setTimeout(warmInternalLinks, 800);
 
-  // keep prefetch on intent
+  // 鼠标/键盘意图提前预取，减少点击后的等待。
   document.addEventListener('pointerover', function (event) {
     var link = event.target.closest && event.target.closest('a[href]');
     if (!link) return;

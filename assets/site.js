@@ -1,4 +1,25 @@
+/**
+ * 飓风推流官网 · 全站交互
+ * ---------------------------------------------------------------------------
+ * 纯静态站，无框架、无构建、无后端。
+ * 本文件只负责浏览器端交互：
+ *   1. 顶部导航明暗自适应 + 移动端菜单
+ *   2. 服务 mega menu
+ *   3. 服务页 tabs 高亮
+ *   4. 企业文化：滚动钉住 + 四段切换
+ *   5. 首屏诊断按钮 / 数据卡的聚焦遮罩
+ *   6. 案例页商家列的无限滚动与居中
+ *   7. 全站文字进入动画
+ *
+ * 维护约定：
+ *   - 页面没有对应 DOM 时，模块应静默跳过，不报错。
+ *   - 新交互优先写成独立区块，避免继续堆进 header 逻辑。
+ */
 (function(){
+  'use strict';
+  /* -----------------------------------------------------------------------
+     1. 顶部导航：滚动后切白底，并根据当前背景自动选深色/浅色 logo
+     ----------------------------------------------------------------------- */
   const header = document.getElementById('siteHeader');
   const menu = document.getElementById('mobileMenu');
   const toggle = document.getElementById('menuToggle');
@@ -48,6 +69,9 @@
   window.addEventListener('scroll', onScroll, {passive:true});
   updateHeader();
 
+  /* -----------------------------------------------------------------------
+     2. 移动端菜单：白色面板 + 按钮变 X + Esc 关闭
+     ----------------------------------------------------------------------- */
   const closeMenu = () => {
     if (!menu || !toggle) return;
     menu.classList.remove('open');
@@ -70,6 +94,9 @@
     });
   }
 
+  /* -----------------------------------------------------------------------
+     3. 服务 mega menu：hover / focus 打开，移出后延迟 120ms 关闭
+     ----------------------------------------------------------------------- */
   const serviceTrigger = document.querySelector('[data-service-menu]');
   const serviceMenu = document.getElementById('serviceMenu');
   if (serviceTrigger && serviceMenu) {
@@ -105,17 +132,9 @@
     if (e.key === 'Escape') closeMenu();
   });
 
-  const form = document.getElementById('diagnosticForm');
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      const status = document.getElementById('formStatus');
-      if (status) status.textContent = '已收到。我们会在 1 个工作日内联系你。 / Request received. We will get back within one business day.';
-      form.reset();
-    });
-  }
-
+  /* -----------------------------------------------------------------------
+     4. 服务页 tabs：只做当前项高亮，实际跳转由 href 完成
+     ----------------------------------------------------------------------- */
   document.querySelectorAll('.service-tabs a').forEach((tab) => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.service-tabs a').forEach((x) => x.classList.remove('active'));
@@ -123,11 +142,13 @@
     });
   });
 
+  /* -----------------------------------------------------------------------
+     5. 企业文化：桌面端把 section 钉住，按滚动进度切换四条
+     ----------------------------------------------------------------------- */
   const principleTabs = Array.from(document.querySelectorAll('.principle-tab'));
   if (principleTabs.length) {
     const principlePanels = Array.from(document.querySelectorAll('.principle-panel'));
     const principleCount = document.getElementById('principleCount');
-    let currentPrinciple = -1;
 
     principlePanels.forEach((panel, i) => {
       panel.hidden = false;
@@ -163,7 +184,6 @@
         }
       });
 
-      currentPrinciple = index;
       if (principleCount) principleCount.textContent = `0${index + 1} / 04`;
     };
     principleTabs.forEach((tab, index) => {
@@ -190,6 +210,8 @@
       const stickyQuery = window.matchMedia('(min-width: 1101px) and (prefers-reduced-motion: no-preference)');
 
       const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+      // progress 0 → 1 映射到 4 个段落；threshold 落在每 25% 处。
 
       const updateFromScroll = () => {
         scrollTicking = false;
@@ -227,7 +249,9 @@
     }
   }
 
-  // hero diagnostic CTA: pop the button and blur the rest of the hero
+  /* -----------------------------------------------------------------------
+     6. 首屏诊断按钮：只放大按钮，背景用 backdrop-filter 遮罩，文字轻微虚化
+     ----------------------------------------------------------------------- */
   document.querySelectorAll('.hero, .svc-hero').forEach((hero) => {
     const actions = hero.querySelector('.hero-actions');
     if (!actions) return;
@@ -258,12 +282,16 @@
     }
   });
 
+  /* -----------------------------------------------------------------------
+     7. 案例商家列
+     ----------------------------------------------------------------------- */
   const merchantColumns = Array.from(document.querySelectorAll('.merchant-column'));
   if (merchantColumns.length) {
     const stacked = window.matchMedia('(max-width: 760px)');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let resizeTimer;
 
+    // 只把离列中心最近的一张卡标记为 is-center；不改动滚动位置。
     const activeCardOf = (column) => column.querySelector('.merchant-card.is-center');
     const activeOffset = (column) => parseFloat(getComputedStyle(column).getPropertyValue('--active-offset')) || 0;
 
@@ -289,6 +317,7 @@
       cards.forEach((card) => card.classList.toggle('is-center', card === active));
     };
 
+    // 把指定卡片滚到列中心，顶部/底部预留的 padding 让首尾也能居中。
     const centerCard = (column, card, smooth = true) => {
       if (!card) return;
       const columnRect = column.getBoundingClientRect();
@@ -297,6 +326,7 @@
       column.scrollTo({ top: Math.max(0, top), behavior: smooth && !reducedMotion.matches ? 'smooth' : 'auto' });
     };
 
+    // 用克隆卡补足循环滚动；克隆卡 aria-hidden，避免读屏重复。
     const buildLoop = (column) => {
       if (column.dataset.loopBuilt === 'true') return;
       const originals = Array.from(column.querySelectorAll('.merchant-card'));
@@ -313,6 +343,7 @@
       column.dataset.loopBuilt = 'true';
     };
 
+    // 计算 padding / 单卡步长；窗口尺寸变化后重新布局，但不重置当前阅读位置。
     const layoutColumn = (column, initial = false) => {
       buildLoop(column);
       const cards = Array.from(column.querySelectorAll('.merchant-card'));
@@ -360,6 +391,7 @@
       return clone;
     });
 
+    // 读取当前真实尺寸，供滚动到边界时做无缝回跳。
     const setMetrics = (column) => {
       const cards = Array.from(column.querySelectorAll('.merchant-card'));
       const originals = originalCards(column);
@@ -432,7 +464,9 @@
     }, { passive: true });
   }
 
-  // text reveal: 700ms fade + 28px rise, triggered at 16% viewport
+  /* -----------------------------------------------------------------------
+     8. 文字进入：IntersectionObserver 在 16% 进入视口时触发
+     ----------------------------------------------------------------------- */
   const reduceReveal = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduceReveal) {
     const revealItems = [];
