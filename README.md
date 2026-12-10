@@ -65,7 +65,7 @@
 - `assets/qr/wechat-qr.jpg` — 微信二维码
 - `assets/merchants/` — 商家形象照
 - `assets/photos/` — 公司照片和宣传片截帧
-- `assets/video/` — 首屏视频
+- `assets/video/` — 首屏视频，网页版为 480p / 24fps / 无音轨，原片不在仓库内
 
 ## 本地预览
 
