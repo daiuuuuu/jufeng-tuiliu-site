@@ -2615,3 +2615,11 @@ body.menu-open .menu-toggle span{background:var(--ink)}
 body.menu-open .site-header.on-dark .logo-light{display:none!important}
 body.menu-open .site-header.on-dark .logo-dark{display:block!important}
 body.menu-open .site-header.on-dark{color:var(--ink)}
+
+/* mobile menu trigger: white square with three dark bars */
+.menu-toggle{background:#fff;border:0;border-radius:0;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+.menu-toggle span{background:var(--ink)}
+.site-header.is-scrolled .menu-toggle span,
+.page-light .site-header .menu-toggle span,
+body.menu-open .menu-toggle span{background:var(--ink)}
+@media (max-width:760px){.menu-toggle{border:0}}
