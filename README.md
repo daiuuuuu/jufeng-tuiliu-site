@@ -76,7 +76,7 @@ docs/screenshots/      历史页面截图，不参与网站运行
 - 分支：`main`
 - 根目录：站点根目录
 - 暂无自定义域名、CNAME、ICP备案号、隐私政策和 404 页。
-- 字体通过 Google Fonts 加载；大陆正式上线前建议自托管，避免字体加载失败。
+- 字体已本地化到 `assets/fonts/`，页面不再请求 Google Fonts。
 
 ## 主要文件
 
@@ -85,6 +85,7 @@ docs/screenshots/      历史页面截图，不参与网站运行
 - `assets/page-transition.js` — 页面转场
 - `assets/preloader.js` — 开屏
 - `assets/logo-lines.svg` — 首屏线稿
+- `assets/fonts/` — 本地字体与 OFL 授权
 - `assets/qr/official-account-qr.jpg` — 公众号二维码
 - `assets/qr/wechat-qr.jpg` — 微信二维码
 - `assets/merchants/` — 商家形象照
