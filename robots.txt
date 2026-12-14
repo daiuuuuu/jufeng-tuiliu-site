@@ -1,0 +1,26 @@
+# jufengtuiliu.com
+# 允许搜索引擎和 AI 检索工具抓取公开内容；404 不参与收录。
+
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+Sitemap: https://jufengtuiliu.com/sitemap.xml

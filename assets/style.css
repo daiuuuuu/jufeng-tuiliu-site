@@ -2543,3 +2543,35 @@ body.menu-open .site-header.on-dark{color:var(--ink)}
 .page-light .site-header .menu-toggle span,
 body.menu-open .menu-toggle span{background:var(--ink)}
 @media (max-width:760px){.menu-toggle{border:0}}
+
+/* legal pages: privacy / terms / 404 */
+.page-legal{background:var(--off);color:var(--ink)}
+.page-legal .site-header{background:#fff;border-bottom:1px solid var(--line)}
+.page-legal .logo-light{display:none}
+.page-legal .logo-dark{display:block}
+.page-legal .site-header .nav a,.page-legal .site-header .header-cta{color:var(--ink)}
+.page-legal .site-header .header-cta{border-color:rgba(0,0,0,.18)}
+.page-legal .menu-toggle{box-shadow:none;border:1px solid rgba(0,0,0,.12)}
+.legal-hero{padding:150px 0 54px;border-bottom:1px solid var(--line)}
+.legal-hero .display{max-width:900px}
+.legal-meta{margin-top:20px;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--muted)}
+.legal-body{padding:56px 0 96px}
+.legal-wrap{max-width:820px}
+.legal-body p,.legal-body li{font-size:15px;line-height:1.9;color:#34383B}
+.legal-body p{margin-bottom:16px}
+.legal-body ul{margin:0 0 22px;padding-left:20px;list-style:disc}
+.legal-body li{margin-bottom:8px}
+.legal-body h2{font-size:clamp(22px,2vw,28px);line-height:1.2;letter-spacing:-.04em;margin:40px 0 14px}
+.legal-body a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.legal-note{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12px!important;color:var(--muted)!important}
+.error-actions{display:flex;align-items:center;gap:24px;margin-top:30px;flex-wrap:wrap}
+.error-link{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:4px}
+.footer-legal{display:flex;gap:16px}
+.footer-legal a{color:rgba(255,255,255,.5)}
+.footer-legal a:hover{color:#fff}
+@media (max-width:760px){
+  .legal-hero{padding:120px 0 38px}
+  .legal-body{padding:38px 0 70px}
+  .legal-body p,.legal-body li{font-size:14px;line-height:1.85}
+  .footer-legal{width:100%;gap:14px}
+}

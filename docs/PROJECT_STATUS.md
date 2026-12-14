@@ -28,7 +28,11 @@
 
 ## 已完成的技术收口
 
-- 12 个页面：本地链接 0 缺失、锚点 0 失效；
+- 全站 15 个 HTML：本地链接 0 缺失、锚点 0 失效；
+- 新增隐私政策、使用条款、404 兜底页；
+- 全站 canonical、Organization / Service / FAQPage / Article / BreadcrumbList Schema；
+- `robots.txt` 放行搜索引擎与 AI 爬虫，声明 sitemap；
+- `sitemap.xml` 覆盖 14 个可索引页面；
 - 页面加载 0 个 JS 报错；
 - 390px 移动端无横向溢出；
 - 移动菜单：白色方块、三条横杠、Esc 关闭；
