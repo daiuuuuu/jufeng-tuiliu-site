@@ -6,6 +6,15 @@
 
 静态站，GitHub Pages 直接托管 `main` 根目录；没有后端、表单提交或 CMS。
 
+## 当前状态
+
+- 代码、内容、字体和视频已定稿；
+- ICP 备案审核中；
+- 当前 GitHub Pages 仅作预览，正式域名尚未切换；
+- 备案通过后迁入阿里云云虚拟主机。
+
+详细进度：[docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md)
+
 ## 页面与逻辑
 
 | 页面 | 文件 | 主要内容 |
@@ -72,11 +81,13 @@ docs/screenshots/      历史页面截图，不参与网站运行
 
 ## 部署
 
-- 线上地址：`https://daiuuuuu.github.io/jufeng-tuiliu-site/`
+- 当前预览：`https://daiuuuuu.github.io/jufeng-tuiliu-site/`
 - 分支：`main`
 - 根目录：站点根目录
-- 暂无自定义域名、CNAME、ICP备案号、隐私政策和 404 页。
-- 字体已本地化到 `assets/fonts/`，页面不再请求 Google Fonts。
+- 生产目标：阿里云中国内地云虚拟主机 + 正式域名
+- 当前状态：ICP 备案审核中，备案通过前不切换正式域名
+- 字体已本地化到 `assets/fonts/`，页面不再请求 Google Fonts
+- 备案号、公安备案号和隐私政策在备案通过后接入
 
 ## 主要文件
 
